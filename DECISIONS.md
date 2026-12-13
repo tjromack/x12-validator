@@ -49,3 +49,21 @@ dictionary. **Single source, not yet cross-checked against a second one.** Sever
 corrected design-doc guesses: base `CLM` mandates only CLM01, and `N4` has no mandatory
 elements. Requirements the implementation guide adds on top of the base standard are not
 encoded. Encoding them would be IG conformance (pin 4).
+
+## 2026-12-12 — Loop walker: placement rules and error recovery (Phase 4)
+Recorded in full in design 02 §4.4 and §5a. In short:
+- **Same-position sibling loops are unordered**, like same-position segment variants. A loop
+  entry takes its trigger's base `pos`. The cost: an order the IG presents but the base standard
+  does not fix (such as `2010BB` before `2010BA`) is accepted.
+- **New code `seg.out_of_order`**, apart from `seg.not_allowed_here`. "Belongs earlier in this
+  loop" and "has no place in any open loop" call for different fixes.
+- **`ele.bad_qualifier` means the qualifier identifies nothing in the dictionary.** A valid
+  qualifier in the wrong place (`NM1*85` before its `HL`) is `seg.not_allowed_here`. Entries
+  without `values` don't count as evidence either way.
+- **Missing-required is reported at frame close**, and is not checked at all at the end of a set
+  with no `SE`. Orphan frames from recovery are not checked for missing entries.
+- **`max_use` / `repeat` violations are errors** whatever the entry's usage (resolves design 02
+  §7's open question). Only the first excess occurrence is reported.
+Why: one input error should produce one finding where the structure allows it. Recovery
+heuristics exist only to stop cascades. They never suppress a finding about the segment that
+triggered them.

@@ -187,6 +187,12 @@ class Finding:
 - Findings are sorted deterministically by `(segment_index, anchor, element or 0,
   component or 0, code)`, so JSON output can be compared byte for byte across runs.
 
+**Loop context** (`loop`, `loop_path`) is the loop path of the segment the finding points at,
+as the walker placed it, joined by `segment_index` like the envelope context. For a
+`BEFORE`-anchored missing entry, that is the loop of the anchoring segment. The missing entry and
+its parent loop are in `expected` and in the message. Segments the walker cannot place keep the
+path that was open when they appeared.
+
 ### Where each kind of finding is anchored
 
 | Situation | Anchor |
@@ -194,6 +200,7 @@ class Finding:
 | Bad element / qualifier | `AT` the segment, with `element`(`component`) |
 | Unknown or out-of-place segment | `AT` the segment |
 | Missing required segment or loop | `BEFORE` the first segment that comes where it should have been |
+| Out-of-order segment or loop | `AT` the segment (the loop's trigger) that appears too late |
 | Missing `SE`/`GE`/`IEA` at EOF | `AFTER` the last segment |
 | Control number mismatch (`SE02` vs `ST02`) | `AT` the **trailer**, `element` = the trailer's element, `expected` = header value |
 | Count mismatch (`SE01`) | `AT` `SE`, `element=1`, `expected` = actual count, `actual` = declared |
@@ -245,7 +252,7 @@ test instead of a promise. It also fixes the denominator of the kill rate.
 |---|---|
 | `tok` | `no_isa`, `bad_delimiters`, `unterminated_segment`, `empty_segment`, `missing_terminator_suspected`, `malformed_segment_id`, `invalid_character`, `bom` (W) |
 | `env` | `isa_width`, `missing_iea`, `isa_iea_control_mismatch`, `iea_group_count`, `missing_ge`, `gs_ge_control_mismatch`, `ge_set_count`, `missing_se`, `st_se_control_mismatch`, `se_count_mismatch`, `unexpected_envelope_segment`, `segment_outside_transaction`, `content_after_iea`, `unsupported_transaction` |
-| `seg` | `unknown_id`, `not_allowed_here`, `missing_required`, `max_use_exceeded` |
+| `seg` | `unknown_id`, `not_allowed_here`, `out_of_order`, `missing_required`, `max_use_exceeded` |
 | `ele` | `too_many_elements`, `missing_mandatory`, `bad_qualifier`, `unexpected_component`, `unexpected_repetition`, `trailing_separator` (W) |
 | `loop` | `out_of_order`, `missing_required`, `max_repeat_exceeded` |
 | `hl` | `non_sequential_id`, `unknown_parent`, `invalid_parent_level`, `child_code_mismatch` |

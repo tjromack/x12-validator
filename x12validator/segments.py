@@ -9,29 +9,18 @@ repetition separators may appear. Rules that depend on loop placement
 from __future__ import annotations
 
 from .codes import finding
-from .dictionary import Dictionary, DictionarySet, SegmentDef
-from .envelope import TransactionSpan
+from .dictionary import Dictionary, SegmentDef
 from .model import Anchor, Delimiters, Finding, Segment
 from .tokenizer import SEGMENT_ID
 
 
-def check_segments(segments: tuple[Segment, ...], spans: tuple[TransactionSpan, ...],
-                   dictionaries: DictionarySet,
-                   delimiters: Delimiters) -> tuple[list[Finding], list[Dictionary]]:
+def check_segments(segments: tuple[Segment, ...], d: Dictionary,
+                   delimiters: Delimiters) -> list[Finding]:
+    """Base-shape rules for the segments of one transaction set (ST..SE)."""
     findings: list[Finding] = []
-    used: list[Dictionary] = []
-    for span in spans:
-        st = segments[span.start - 1]
-        d = dictionaries.select({"ST01": span.st01, "ST03": span.st03, "GS08": span.gs08})
-        if d is None:
-            findings.append(finding("env.unsupported_transaction", st, element=1,
-                                    actual=span.label))
-            continue
-        if d not in used:
-            used.append(d)
-        for seg in segments[span.start - 1:span.end]:
-            findings.extend(_check_segment(seg, d, delimiters))
-    return findings, used
+    for seg in segments:
+        findings.extend(_check_segment(seg, d, delimiters))
+    return findings
 
 
 def _check_segment(seg: Segment, d: Dictionary, delims: Delimiters) -> list[Finding]:

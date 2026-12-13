@@ -22,6 +22,8 @@ def to_human(findings: Iterable[Finding], source: str | None = None) -> str:
         if source is not None:
             line, col = line_col(source, f.offset)
             where += f" (line {line}:{col})"
+        if f.loop_path:
+            where += f" in {' > '.join(f.loop_path)}"
         lines.append(f"{f.severity:<7} {f.code:<34} {where}\n        {f.message}")
     return "\n".join(lines)
 

@@ -216,6 +216,14 @@ The structural checks that follow from it: `HL01` counts up 1, 2, 3, … (`hl.no
 allows (`hl.invalid_parent_level`). `HL04` matches whether a child HL actually follows
 (`hl.child_code_mismatch`).
 
+### 4.4 Same-position entries and loops are unordered
+
+Entries of one body that share a base-standard `pos` form one *position group*, which is
+accepted in any internal order. A loop entry takes its trigger's `pos`, so same-position sibling
+loops (`1000A`/`1000B`, `2010AA`–`AC`, `2010BA`/`BB`, `2310A`–`F`, `2330A`–`G`, `2420A`–`H`)
+are unordered too. They are qualifier-split variants of one base-standard position, the same
+reason the 14 claim-level `REF` variants are unordered. Groups themselves must appear in order.
+
 ## 5. Integrity tests on the dictionary itself (stdlib only)
 
 These run in plain `pytest` before any validation test:
@@ -238,6 +246,44 @@ These run in plain `pytest` before any validation test:
 7. **Release check** (`-m release`): `status != "draft-unverified"` and `provenance.sources` has
    no `[TKTK]` left in it.
 
+## 5a. How the walker reads this (Phase 4, `x12validator/loops.py`)
+
+The walker keeps a stack of open frames: the transaction root, then one frame per open loop
+occurrence. Each frame has a cursor, the position group of the entry it matched last. For each
+segment of a set it tries, in order:
+
+1. **Forward, innermost frame first:** an entry at or after the cursor group of an open frame.
+   On a match it closes any deeper frames, advances the cursor and counts the use (`max_use` /
+   `repeat`). If the entry is a loop, it opens a frame. A trigger never matches a repeat inside
+   its own loop. A new occurrence always belongs to the parent.
+2. **Backward:** an entry before the cursor group. This gives `seg.out_of_order` or
+   `loop.out_of_order`. The occurrence is counted, so it is not also reported missing. A
+   misplaced loop is opened on top of the stack *without closing* the frames above its owner,
+   so the segments after it resume where they were.
+3. **Unknown qualifier:** the segment's identifying qualifier is accepted by **no constrained
+   entry anywhere in the dictionary**, which gives `ele.bad_qualifier` at the qualifier element.
+   A forward loop with that trigger segment is still entered, to absorb its body. An entry with
+   no `values` accepts any qualifier, so it is no evidence that a value means something.
+4. **Otherwise** `seg.not_allowed_here`. If the segment opens some loop of the dictionary that is
+   not reachable here (for example `NM1*85` before its `HL`), an *orphan* frame for that loop
+   absorbs its body. An orphan is not checked for missing entries, because its placement is
+   already the error.
+
+**Missing required entries** are reported when their frame closes, not when they are skipped.
+So swapping two loops gives one `out_of_order` finding instead of also a spurious
+`missing_required`. The anchor is the segment that came where the entry should have been, or
+the segment that closed the frame. **A set without `SE` skips the final close.** `env.missing_se`
+already says the set is incomplete, and anything after a cut would otherwise be reported
+missing. For the same reason `hl.child_code_mismatch` does not report a promised child
+(`HL04=1`) in such a set.
+
+The **HL pointer pass** (`x12validator/hierarchy.py`) is separate, because `HL` nesting is
+logical (`HL02`), not positional. It reports `hl.non_sequential_id` (and resyncs to the value
+found, so one gap is one finding), `hl.unknown_parent` (`HL02` absent, empty, or not an earlier
+`HL01`), `hl.invalid_parent_level` (the parent's `HL03` is not a level this level allows, or a
+top level has a parent), and `hl.child_code_mismatch`. An `HL03` outside the dictionary's levels
+is the walker's `ele.bad_qualifier`.
+
 ## 6. Loading without breaking the "no I/O in the core" rule
 
 `validate(data, dictionaries)` takes an already-parsed `DictionarySet`. The core never opens a
@@ -254,5 +300,4 @@ packaged JSON with `importlib.resources` and hands it in. The CLI and the web vi
   qualifiers), each piece cited to a **public** source, such as published payer or CMS companion
   guides or public X12 example material. Exactly which sources are acceptable is the decision
   that blocks this file leaving draft.
-- [TKTK] Should `max_use` violations on situational segments be errors or warnings? This doc
-  assumes errors.
+- `max_use` violations are errors whatever the entry's usage (resolved 2026-12-12, DECISIONS.md).

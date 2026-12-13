@@ -60,6 +60,35 @@ REGISTRY: dict[str, tuple[Severity, str]] = {
     "ele.trailing_separator": (
         W, "Segment ends with empty trailing element(s); trailing separators should be "
            "omitted."),
+    # --- loop walker (placement-dependent) ---
+    "seg.not_allowed_here": (
+        E, "Segment {actual} has no place in any open loop here (innermost: {detail})."),
+    "seg.out_of_order": (
+        E, "Segment {actual} belongs earlier in {detail}; it appears after a later segment."),
+    "seg.missing_required": (
+        E, "Required segment {expected} of {detail} is missing before this segment."),
+    "seg.max_use_exceeded": (
+        E, "Segment {actual} in {detail} occurs more than its maximum of {expected}."),
+    "ele.bad_qualifier": (
+        E, "Qualifier {actual!r} does not identify any segment or loop allowed here; "
+           "expected one of {expected}."),
+    "loop.out_of_order": (
+        E, "Loop {actual} belongs earlier in {detail}; it appears after a later loop or "
+           "segment."),
+    "loop.missing_required": (
+        E, "Required loop {expected} ({detail}) is missing before this segment."),
+    "loop.max_repeat_exceeded": (
+        E, "Loop {actual} in {detail} repeats more than its maximum of {expected}."),
+    # --- HL hierarchy ---
+    "hl.non_sequential_id": (E, "HL01 is {actual}; the next hierarchical ID is {expected}."),
+    "hl.unknown_parent": (
+        E, "HL02 is {actual}; it must name an earlier HL01 for this level."),
+    "hl.invalid_parent_level": (
+        E, "HL02 points at a level {actual} HL; this level's parent must be level "
+           "{expected}."),
+    "hl.child_code_mismatch": (
+        E, "HL04 is {actual!r} but should be {expected!r}: whether a child HL follows does "
+           "not match."),
 }
 
 

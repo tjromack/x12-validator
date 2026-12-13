@@ -2,7 +2,7 @@
 
 import json
 
-from helpers import SIMPLE, interchange
+from helpers import SIMPLE, interchange, interchange_837p
 
 from x12validator.cli import main
 
@@ -14,7 +14,7 @@ def write(tmp_path, text, name="f.x12"):
 
 
 def test_clean_exits_zero(tmp_path, capsys):
-    assert main([write(tmp_path, interchange(*SIMPLE))]) == 0
+    assert main([write(tmp_path, interchange_837p())]) == 0
     assert "no findings" in capsys.readouterr().out
 
 
@@ -29,7 +29,7 @@ def test_error_exits_one_and_json_carries_positions(tmp_path, capsys):
 
 
 def test_warning_exits_zero_unless_strict(tmp_path):
-    path = write(tmp_path, "\xef\xbb\xbf" + interchange(*SIMPLE))
+    path = write(tmp_path, "\xef\xbb\xbf" + interchange_837p())
     assert main([path]) == 0
     assert main(["--strict", path]) == 1
 
@@ -43,3 +43,11 @@ def test_human_report_shows_reference_designator_and_line(tmp_path, capsys):
 
 def test_unreadable_file_exits_two(tmp_path, capsys):
     assert main([str(tmp_path / "missing.x12")]) == 2
+
+
+def test_human_report_shows_loop_path(tmp_path, capsys):
+    from helpers import CLEAN_837P_BODY
+    body = [s for s in CLEAN_837P_BODY if not s.startswith("N4*")]
+    assert main([write(tmp_path, interchange_837p(body))]) == 1
+    out = capsys.readouterr().out
+    assert "before seg 11 REF" in out and "in 2000A > 2010AA" in out

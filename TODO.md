@@ -29,13 +29,14 @@ follow-up. Nothing is "done" until it ships with the fixture(s) that prove it. T
       semantic validity).
 - [x] Positioned findings for: unknown segment, element-count violation, missing mandatory
       element, misplaced component/repetition separator, trailing separator (W).
-- [ ] Missing required segment and bad qualifier → moved to Phase 4 (need loop placement; see
-      DECISIONS.md 2026-12-12).
+- [x] Missing required segment and bad qualifier → done in Phase 4 (loop walker).
 
 ## Phase 4 — Loop structure
-- [ ] 837P loop/hierarchy ordering, including `HL` hierarchical levels and parent links.
-- [ ] 835 loop ordering.
-- [ ] Positioned findings for out-of-order / misnested loops.
+- [x] 837P loop/hierarchy ordering, including `HL` hierarchical levels and parent links
+      (`loops.py` walker, `hierarchy.py` HL pointers; design 02 §5a).
+- [ ] 835 loop ordering (needs the 835 dictionary; the walker is generic).
+- [x] Positioned findings for out-of-order / misnested loops, missing required segments/loops,
+      max use/repeat, bad qualifier, not-allowed-here; loop context on every finding.
 
 ## Phase 5 — Report & CLI
 - [ ] Finding model: `{segment_id, segment_index, element_index, subelement_index, loop, code, message}`.

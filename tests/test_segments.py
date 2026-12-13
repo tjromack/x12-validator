@@ -14,6 +14,9 @@ DICTS = make_set([parse_dictionary(mini_dictionary())])
 GS = "GS*HC*SUBMITTERID*RECEIVERID*20260101*1200*1*X*005010X222A1"
 ST = "ST*837*0001*005010X222A1"
 BHT = "BHT*0019*00"
+HL = "HL*1**20"
+NM1 = "NM1*85*2*ACME"
+VALID = (BHT, HL, NM1)  # structurally complete for the mini dictionary
 
 
 def run(*body: str):
@@ -28,7 +31,7 @@ def only(report, code: str) -> Finding:
 
 
 def test_clean_body_has_no_findings_and_names_the_dictionary():
-    r = run(BHT, "HL*1**20*1", "NM1*85*2*ACME", "HI*ABK:A00*ABF:B00", "DMG*D8*1***A^B")
+    r = run(*VALID, "HI*ABK:A00*ABF:B00", "DMG*D8*1***A^B")
     assert r.findings == ()
     assert r.dictionary.startswith("test-837@0.0.1+sha256:")
 
@@ -40,7 +43,7 @@ def test_unknown_segment():
 
 
 def test_malformed_id_is_not_also_unknown():
-    r = run(BHT, "zz*1")
+    r = run(*VALID, "zz*1")
     assert [f.code for f in r.findings] == ["tok.malformed_segment_id"]
 
 
@@ -79,14 +82,14 @@ def test_repetition_separator_in_non_repeating_element():
 
 
 def test_composites_and_repeats_where_allowed_are_clean():
-    assert run(BHT, "HI*ABK:A00", "DMG*D8*1***A:1^B:2").findings == ()
+    assert run(*VALID, "HI*ABK:A00", "DMG*D8*1***A:1^B:2").findings == ()
 
 
 def test_trailing_separator_is_a_warning_at_first_trailing_empty():
-    r = run(BHT, "NM1*85*2*ACME**")
+    r = run(BHT, HL, "NM1*85*2*ACME**")
     f = only(r, "ele.trailing_separator")
     assert f.severity == Severity.WARNING and r.ok
-    assert (f.segment_index, f.element) == (5, 4)
+    assert (f.segment_index, f.element) == (6, 4)
 
 
 def test_unsupported_transaction_skips_dictionary_rules_but_not_envelope():
@@ -101,7 +104,7 @@ def test_unsupported_transaction_skips_dictionary_rules_but_not_envelope():
 
 
 def test_segments_outside_a_set_are_not_dictionary_checked():
-    data = interchange(GS, "ZZZ*1", ST, "SE*2*0001", "GE*1*1", "IEA*1*000000001")
+    data = interchange(GS, "ZZZ*1", ST, *VALID, "SE*5*0001", "GE*1*1", "IEA*1*000000001")
     r = validate(data, DICTS)
     assert [f.code for f in r.findings] == ["env.segment_outside_transaction"]
 

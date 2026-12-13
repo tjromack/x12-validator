@@ -36,6 +36,39 @@ SIMPLE = ("GS*HC*SUBMITTERID*RECEIVERID*20260101*1200*1*X*005010X222A1",
           "IEA*1*000000001")
 
 
+# A structurally complete 837P body (between ST and SE) for the real dictionary.
+# Synthetic only: names and IDs are placeholders, no NPI/TIN/SSN-shaped values
+# (NM108/NM109 omitted; REF02 is non-numeric), per CLAUDE.md pin 1.
+CLEAN_837P_BODY = (
+    "BHT*0019*00*BATCH1*20260101*1200*CH",
+    "NM1*41*2*SYNTHETIC SUBMITTER",            # 1000A
+    "PER*IC*SYNTHETIC CONTACT",
+    "NM1*40*2*SYNTHETIC RECEIVER",             # 1000B
+    "HL*1**20*1",                              # 2000A
+    "NM1*85*2*SYNTHETIC BILLING",              # 2010AA
+    "N3*1 SYNTHETIC WAY",
+    "N4*ANYTOWN*ZZ",
+    "REF*EI*SYNTHETIC",
+    "HL*2*1*22*0",                             # 2000B
+    "SBR*P*18",
+    "NM1*IL*1*DOE*JANE",                       # 2010BA
+    "NM1*PR*2*SYNTHETIC PAYER",                # 2010BB
+    "CLM*CLAIM1*100",                          # 2300
+    "HI*ABK:Z000",
+    "LX*1",                                    # 2400
+    "SV1*HC:99213*100*UN*1",
+    "DTP*472*D8*20260101",
+)
+GS_837P = "GS*HC*SUBMITTERID*RECEIVERID*20260101*1200*1*X*005010X222A1"
+ST_837P = "ST*837*0001*005010X222A1"
+
+
+def interchange_837p(body: tuple[str, ...] | list[str] = CLEAN_837P_BODY, **kw: object) -> str:
+    """One 837P set around `body`, with a correct SE01 count and envelope."""
+    return interchange(GS_837P, ST_837P, *body, f"SE*{len(body) + 2}*0001", "GE*1*1",
+                       "IEA*1*000000001", **kw)
+
+
 def codes(result: TokenizeResult) -> list[str]:
     return [f.code for f in result.findings]
 

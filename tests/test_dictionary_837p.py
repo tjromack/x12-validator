@@ -72,7 +72,9 @@ def test_real_dictionary_shape_rules_fire_with_positions():
                        "ST*837*0001*005010X222A1", *body, "SE*6*0001", "GE*1*1",
                        "IEA*1*000000001")
     r = validate(data, load_default())
-    got = [(f.code, f.segment_index, f.segment_id, f.element, f.component) for f in r.findings]
+    shape = {"ele.unexpected_component", "ele.too_many_elements"}
+    got = [(f.code, f.segment_index, f.segment_id, f.element, f.component) for f in r.findings
+           if f.code in shape]  # the body is not a valid loop structure; the walker says so too
     assert got == [("ele.unexpected_component", 6, "CLM", 1, 2),
                    ("ele.too_many_elements", 7, "LX", 2, None)]
     assert r.dictionary.startswith("837p-005010X222A1@0.1.0+sha256:")
