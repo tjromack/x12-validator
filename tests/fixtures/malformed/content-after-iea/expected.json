@@ -1,0 +1,32 @@
+{
+  "description": "A segment after the interchange trailer.",
+  "primary": {
+    "code": "env.content_after_iea",
+    "segment_index": 25,
+    "segment_id": "NTE",
+    "anchor": "at",
+    "element": null,
+    "component": null,
+    "repetition": null
+  },
+  "findings": [
+    {
+      "code": "env.content_after_iea",
+      "severity": "error",
+      "segment_index": 25,
+      "segment_id": "NTE",
+      "anchor": "at",
+      "element": null,
+      "component": null,
+      "repetition": null,
+      "offset": 593,
+      "expected": null,
+      "actual": null,
+      "group_control": null,
+      "transaction_control": null,
+      "position_in_set": null,
+      "loop": null,
+      "loop_path": []
+    }
+  ]
+}

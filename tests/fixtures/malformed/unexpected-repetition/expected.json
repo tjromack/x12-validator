@@ -1,0 +1,35 @@
+{
+  "description": "A repetition separator in N301, which does not repeat.",
+  "primary": {
+    "code": "ele.unexpected_repetition",
+    "segment_index": 10,
+    "segment_id": "N3",
+    "anchor": "at",
+    "element": 1,
+    "component": null,
+    "repetition": 2
+  },
+  "findings": [
+    {
+      "code": "ele.unexpected_repetition",
+      "severity": "error",
+      "segment_index": 10,
+      "segment_id": "N3",
+      "anchor": "at",
+      "element": 1,
+      "component": null,
+      "repetition": 2,
+      "offset": 370,
+      "expected": null,
+      "actual": "^",
+      "group_control": "1",
+      "transaction_control": "0001",
+      "position_in_set": 8,
+      "loop": "2010AA",
+      "loop_path": [
+        "2000A",
+        "2010AA"
+      ]
+    }
+  ]
+}

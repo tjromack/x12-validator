@@ -1,0 +1,32 @@
+{
+  "description": "No GE trailer; IEA follows SE.",
+  "primary": {
+    "code": "env.missing_ge",
+    "segment_index": 23,
+    "segment_id": "IEA",
+    "anchor": "before",
+    "element": null,
+    "component": null,
+    "repetition": null
+  },
+  "findings": [
+    {
+      "code": "env.missing_ge",
+      "severity": "error",
+      "segment_index": 23,
+      "segment_id": "IEA",
+      "anchor": "before",
+      "element": null,
+      "component": null,
+      "repetition": null,
+      "offset": 568,
+      "expected": "GE",
+      "actual": null,
+      "group_control": null,
+      "transaction_control": null,
+      "position_in_set": null,
+      "loop": null,
+      "loop_path": []
+    }
+  ]
+}

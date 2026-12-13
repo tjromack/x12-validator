@@ -1,0 +1,32 @@
+{
+  "description": "GE02 does not repeat GS06.",
+  "primary": {
+    "code": "env.gs_ge_control_mismatch",
+    "segment_index": 23,
+    "segment_id": "GE",
+    "anchor": "at",
+    "element": 2,
+    "component": null,
+    "repetition": null
+  },
+  "findings": [
+    {
+      "code": "env.gs_ge_control_mismatch",
+      "severity": "error",
+      "segment_index": 23,
+      "segment_id": "GE",
+      "anchor": "at",
+      "element": 2,
+      "component": null,
+      "repetition": null,
+      "offset": 573,
+      "expected": "1",
+      "actual": "2",
+      "group_control": "1",
+      "transaction_control": null,
+      "position_in_set": null,
+      "loop": null,
+      "loop_path": []
+    }
+  ]
+}

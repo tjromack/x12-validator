@@ -1,0 +1,32 @@
+{
+  "description": "IEA01 says two groups; there is one.",
+  "primary": {
+    "code": "env.iea_group_count",
+    "segment_index": 24,
+    "segment_id": "IEA",
+    "anchor": "at",
+    "element": 1,
+    "component": null,
+    "repetition": null
+  },
+  "findings": [
+    {
+      "code": "env.iea_group_count",
+      "severity": "error",
+      "segment_index": 24,
+      "segment_id": "IEA",
+      "anchor": "at",
+      "element": 1,
+      "component": null,
+      "repetition": null,
+      "offset": 580,
+      "expected": "1",
+      "actual": "2",
+      "group_control": null,
+      "transaction_control": null,
+      "position_in_set": null,
+      "loop": null,
+      "loop_path": []
+    }
+  ]
+}

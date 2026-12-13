@@ -1,0 +1,36 @@
+{
+  "description": "Payer name loop 2010BB is missing.",
+  "primary": {
+    "code": "loop.missing_required",
+    "segment_index": 16,
+    "segment_id": "CLM",
+    "anchor": "before",
+    "element": null,
+    "component": null,
+    "repetition": null
+  },
+  "findings": [
+    {
+      "code": "loop.missing_required",
+      "severity": "error",
+      "segment_index": 16,
+      "segment_id": "CLM",
+      "anchor": "before",
+      "element": null,
+      "component": null,
+      "repetition": null,
+      "offset": 451,
+      "expected": "2010BB",
+      "actual": null,
+      "group_control": "1",
+      "transaction_control": "0001",
+      "position_in_set": 14,
+      "loop": "2300",
+      "loop_path": [
+        "2000A",
+        "2000B",
+        "2300"
+      ]
+    }
+  ]
+}

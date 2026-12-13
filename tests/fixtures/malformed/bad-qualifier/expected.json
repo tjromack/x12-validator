@@ -1,0 +1,35 @@
+{
+  "description": "Billing provider NM101 is 86, which identifies no loop or segment in the 837P dictionary.",
+  "primary": {
+    "code": "ele.bad_qualifier",
+    "segment_index": 9,
+    "segment_id": "NM1",
+    "anchor": "at",
+    "element": 1,
+    "component": null,
+    "repetition": null
+  },
+  "findings": [
+    {
+      "code": "ele.bad_qualifier",
+      "severity": "error",
+      "segment_index": 9,
+      "segment_id": "NM1",
+      "anchor": "at",
+      "element": 1,
+      "component": null,
+      "repetition": null,
+      "offset": 332,
+      "expected": "40,41,85,87,PE",
+      "actual": "86",
+      "group_control": "1",
+      "transaction_control": "0001",
+      "position_in_set": 7,
+      "loop": "2010AA",
+      "loop_path": [
+        "2000A",
+        "2010AA"
+      ]
+    }
+  ]
+}

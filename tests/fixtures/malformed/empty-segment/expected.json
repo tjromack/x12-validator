@@ -1,0 +1,35 @@
+{
+  "description": "Two terminators in a row after N3.",
+  "primary": {
+    "code": "tok.empty_segment",
+    "segment_index": 11,
+    "segment_id": "N4",
+    "anchor": "before",
+    "element": null,
+    "component": null,
+    "repetition": null
+  },
+  "findings": [
+    {
+      "code": "tok.empty_segment",
+      "severity": "error",
+      "segment_index": 11,
+      "segment_id": "N4",
+      "anchor": "before",
+      "element": null,
+      "component": null,
+      "repetition": null,
+      "offset": 376,
+      "expected": null,
+      "actual": null,
+      "group_control": "1",
+      "transaction_control": "0001",
+      "position_in_set": 9,
+      "loop": "2010AA",
+      "loop_path": [
+        "2000A",
+        "2010AA"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "description": "IEA02 does not repeat ISA13.",
+  "primary": {
+    "code": "env.isa_iea_control_mismatch",
+    "segment_index": 24,
+    "segment_id": "IEA",
+    "anchor": "at",
+    "element": 2,
+    "component": null,
+    "repetition": null
+  },
+  "findings": [
+    {
+      "code": "env.isa_iea_control_mismatch",
+      "severity": "error",
+      "segment_index": 24,
+      "segment_id": "IEA",
+      "anchor": "at",
+      "element": 2,
+      "component": null,
+      "repetition": null,
+      "offset": 582,
+      "expected": "000000001",
+      "actual": "000000002",
+      "group_control": null,
+      "transaction_control": null,
+      "position_in_set": null,
+      "loop": null,
+      "loop_path": []
+    }
+  ]
+}

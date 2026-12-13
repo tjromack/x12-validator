@@ -1,0 +1,32 @@
+{
+  "description": "ISA16 (component separator) equals the element separator.",
+  "primary": {
+    "code": "tok.bad_delimiters",
+    "segment_index": 1,
+    "segment_id": "ISA",
+    "anchor": "at",
+    "element": 16,
+    "component": null,
+    "repetition": null
+  },
+  "findings": [
+    {
+      "code": "tok.bad_delimiters",
+      "severity": "error",
+      "segment_index": 1,
+      "segment_id": "ISA",
+      "anchor": "at",
+      "element": 16,
+      "component": null,
+      "repetition": null,
+      "offset": 104,
+      "expected": null,
+      "actual": "component separator '*' is invalid or reused",
+      "group_control": null,
+      "transaction_control": null,
+      "position_in_set": null,
+      "loop": null,
+      "loop_path": []
+    }
+  ]
+}

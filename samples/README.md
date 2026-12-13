@@ -9,4 +9,8 @@ directory.
 
 | File | Origin | Citation |
 |---|---|---|
-| *(none yet; Phase 6)* | | |
+| `837p-minimal.x12` | Hand-built, synthetic (`tools/make_fixtures.py`, `MINIMAL`) | n/a: no external source |
+| `837p-full.x12` | Hand-built, synthetic (`tools/make_fixtures.py`, `FULL`) | n/a: no external source |
+
+Both are copies of the clean fixture baselines (`tests/fixtures/clean/`), checked to stay
+byte-identical. Try: `python -m x12validator samples/837p-full.x12`

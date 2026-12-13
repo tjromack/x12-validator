@@ -1,0 +1,57 @@
+{
+  "description": "Patient HL (23) points at the billing provider HL (20) instead of its subscriber (22).",
+  "primary": {
+    "code": "hl.invalid_parent_level",
+    "segment_index": 42,
+    "segment_id": "HL",
+    "anchor": "at",
+    "element": 2,
+    "component": null,
+    "repetition": null
+  },
+  "findings": [
+    {
+      "code": "hl.child_code_mismatch",
+      "severity": "error",
+      "segment_index": 38,
+      "segment_id": "HL",
+      "anchor": "at",
+      "element": 4,
+      "component": null,
+      "repetition": null,
+      "offset": 858,
+      "expected": "0",
+      "actual": "1",
+      "group_control": "1",
+      "transaction_control": "0001",
+      "position_in_set": 36,
+      "loop": "2000B",
+      "loop_path": [
+        "2000A",
+        "2000B"
+      ]
+    },
+    {
+      "code": "hl.invalid_parent_level",
+      "severity": "error",
+      "segment_index": 42,
+      "segment_id": "HL",
+      "anchor": "at",
+      "element": 2,
+      "component": null,
+      "repetition": null,
+      "offset": 921,
+      "expected": "22",
+      "actual": "20",
+      "group_control": "1",
+      "transaction_control": "0001",
+      "position_in_set": 40,
+      "loop": "2000C",
+      "loop_path": [
+        "2000A",
+        "2000B",
+        "2000C"
+      ]
+    }
+  ]
+}

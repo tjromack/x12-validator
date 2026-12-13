@@ -5,3 +5,4 @@
 *.835 -text
 tests/fixtures/** -text
 samples/**/*.x12 -text
+VERIFICATION.md text eol=lf

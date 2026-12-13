@@ -1,0 +1,95 @@
+{
+  "description": "N3 has no '~', so N3 and N4 merge on one segment; the line break inside N301 gives it away.",
+  "primary": {
+    "code": "tok.missing_terminator_suspected",
+    "segment_index": 10,
+    "segment_id": "N3",
+    "anchor": "at",
+    "element": 1,
+    "component": null,
+    "repetition": null
+  },
+  "findings": [
+    {
+      "code": "tok.missing_terminator_suspected",
+      "severity": "error",
+      "segment_index": 10,
+      "segment_id": "N3",
+      "anchor": "at",
+      "element": 1,
+      "component": null,
+      "repetition": null,
+      "offset": 374,
+      "expected": null,
+      "actual": "N4",
+      "group_control": "1",
+      "transaction_control": "0001",
+      "position_in_set": 8,
+      "loop": "2010AA",
+      "loop_path": [
+        "2000A",
+        "2010AA"
+      ]
+    },
+    {
+      "code": "ele.too_many_elements",
+      "severity": "error",
+      "segment_index": 10,
+      "segment_id": "N3",
+      "anchor": "at",
+      "element": 3,
+      "component": null,
+      "repetition": null,
+      "offset": 386,
+      "expected": "2",
+      "actual": "3",
+      "group_control": "1",
+      "transaction_control": "0001",
+      "position_in_set": 8,
+      "loop": "2010AA",
+      "loop_path": [
+        "2000A",
+        "2010AA"
+      ]
+    },
+    {
+      "code": "seg.missing_required",
+      "severity": "error",
+      "segment_index": 11,
+      "segment_id": "REF",
+      "anchor": "before",
+      "element": null,
+      "component": null,
+      "repetition": null,
+      "offset": 390,
+      "expected": "N4",
+      "actual": null,
+      "group_control": "1",
+      "transaction_control": "0001",
+      "position_in_set": 9,
+      "loop": "2010AA",
+      "loop_path": [
+        "2000A",
+        "2010AA"
+      ]
+    },
+    {
+      "code": "env.se_count_mismatch",
+      "severity": "error",
+      "segment_index": 21,
+      "segment_id": "SE",
+      "anchor": "at",
+      "element": 1,
+      "component": null,
+      "repetition": null,
+      "offset": 558,
+      "expected": "19",
+      "actual": "20",
+      "group_control": "1",
+      "transaction_control": "0001",
+      "position_in_set": 19,
+      "loop": null,
+      "loop_path": []
+    }
+  ]
+}

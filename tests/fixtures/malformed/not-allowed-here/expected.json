@@ -1,0 +1,35 @@
+{
+  "description": "PAT (a subscriber/patient segment) inside the billing provider loop.",
+  "primary": {
+    "code": "seg.not_allowed_here",
+    "segment_index": 13,
+    "segment_id": "PAT",
+    "anchor": "at",
+    "element": null,
+    "component": null,
+    "repetition": null
+  },
+  "findings": [
+    {
+      "code": "seg.not_allowed_here",
+      "severity": "error",
+      "segment_index": 13,
+      "segment_id": "PAT",
+      "anchor": "at",
+      "element": null,
+      "component": null,
+      "repetition": null,
+      "offset": 409,
+      "expected": null,
+      "actual": "PAT",
+      "group_control": "1",
+      "transaction_control": "0001",
+      "position_in_set": 11,
+      "loop": "2010AA",
+      "loop_path": [
+        "2000A",
+        "2010AA"
+      ]
+    }
+  ]
+}

@@ -1,8 +1,8 @@
 """Code-registry meta-tests (contract §6).
 
-Until the fixture suite exists (Phase 6), "proven by a test" means the code
-literal appears in a test file that asserts on it. Phase 6 tightens this to
-"is the primary expectation of a malformed fixture".
+Two layers: here, every code literal appears in a unit test that asserts on it;
+tests/test_fixtures.py additionally requires every code to be the primary
+expectation of a malformed fixture (contract §6).
 """
 
 from pathlib import Path

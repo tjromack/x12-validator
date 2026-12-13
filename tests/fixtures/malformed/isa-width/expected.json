@@ -1,0 +1,32 @@
+{
+  "description": "ISA06 is not padded to its fixed width of 15.",
+  "primary": {
+    "code": "env.isa_width",
+    "segment_index": 1,
+    "segment_id": "ISA",
+    "anchor": "at",
+    "element": 6,
+    "component": null,
+    "repetition": null
+  },
+  "findings": [
+    {
+      "code": "env.isa_width",
+      "severity": "error",
+      "segment_index": 1,
+      "segment_id": "ISA",
+      "anchor": "at",
+      "element": 6,
+      "component": null,
+      "repetition": null,
+      "offset": 35,
+      "expected": "15",
+      "actual": "11",
+      "group_control": null,
+      "transaction_control": null,
+      "position_in_set": null,
+      "loop": null,
+      "loop_path": []
+    }
+  ]
+}

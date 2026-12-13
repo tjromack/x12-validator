@@ -1,0 +1,32 @@
+{
+  "description": "Input starts at GS: no interchange header.",
+  "primary": {
+    "code": "tok.no_isa",
+    "segment_index": 1,
+    "segment_id": "GS*",
+    "anchor": "at",
+    "element": null,
+    "component": null,
+    "repetition": null
+  },
+  "findings": [
+    {
+      "code": "tok.no_isa",
+      "severity": "error",
+      "segment_index": 1,
+      "segment_id": "GS*",
+      "anchor": "at",
+      "element": null,
+      "component": null,
+      "repetition": null,
+      "offset": 0,
+      "expected": null,
+      "actual": "GS*",
+      "group_control": null,
+      "transaction_control": null,
+      "position_in_set": null,
+      "loop": null,
+      "loop_path": []
+    }
+  ]
+}

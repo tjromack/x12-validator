@@ -1,0 +1,102 @@
+{
+  "description": "File ends mid-claim with no terminator: unterminated final segment, then the missing SE/GE/IEA.",
+  "primary": {
+    "code": "tok.unterminated_segment",
+    "segment_index": 17,
+    "segment_id": "CLM",
+    "anchor": "at",
+    "element": null,
+    "component": null,
+    "repetition": null
+  },
+  "findings": [
+    {
+      "code": "tok.unterminated_segment",
+      "severity": "error",
+      "segment_index": 17,
+      "segment_id": "CLM",
+      "anchor": "at",
+      "element": null,
+      "component": null,
+      "repetition": null,
+      "offset": 477,
+      "expected": "~",
+      "actual": null,
+      "group_control": "1",
+      "transaction_control": "0001",
+      "position_in_set": 15,
+      "loop": "2300",
+      "loop_path": [
+        "2000A",
+        "2000B",
+        "2300"
+      ]
+    },
+    {
+      "code": "env.missing_ge",
+      "severity": "error",
+      "segment_index": 17,
+      "segment_id": "CLM",
+      "anchor": "after",
+      "element": null,
+      "component": null,
+      "repetition": null,
+      "offset": 477,
+      "expected": "GE",
+      "actual": null,
+      "group_control": "1",
+      "transaction_control": "0001",
+      "position_in_set": 15,
+      "loop": "2300",
+      "loop_path": [
+        "2000A",
+        "2000B",
+        "2300"
+      ]
+    },
+    {
+      "code": "env.missing_iea",
+      "severity": "error",
+      "segment_index": 17,
+      "segment_id": "CLM",
+      "anchor": "after",
+      "element": null,
+      "component": null,
+      "repetition": null,
+      "offset": 477,
+      "expected": "IEA",
+      "actual": null,
+      "group_control": "1",
+      "transaction_control": "0001",
+      "position_in_set": 15,
+      "loop": "2300",
+      "loop_path": [
+        "2000A",
+        "2000B",
+        "2300"
+      ]
+    },
+    {
+      "code": "env.missing_se",
+      "severity": "error",
+      "segment_index": 17,
+      "segment_id": "CLM",
+      "anchor": "after",
+      "element": null,
+      "component": null,
+      "repetition": null,
+      "offset": 477,
+      "expected": "SE",
+      "actual": null,
+      "group_control": "1",
+      "transaction_control": "0001",
+      "position_in_set": 15,
+      "loop": "2300",
+      "loop_path": [
+        "2000A",
+        "2000B",
+        "2300"
+      ]
+    }
+  ]
+}

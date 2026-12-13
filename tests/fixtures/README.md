@@ -1,10 +1,14 @@
 # tests/fixtures/
 
-The malformed-interchange suite (Phase 6). Layout, one directory per case:
+The malformed-interchange suite (Phase 6). **Generated; do not edit by hand.** Every case is
+defined in `tools/make_fixtures.py`. Regenerate with `python tools/make_fixtures.py --write`, then
+review the diff. `tests/test_fixtures.py` fails if the files here drift from the definitions.
+
+Layout, one directory per case:
 
 ```
 fixtures/
-  clean/837p-baseline/          input.x12 + expected.json  (expected: zero findings)
+  clean/<case-name>/            input.x12 + expected.json  (expected: zero findings)
   malformed/<case-name>/        input.x12 + expected.json
 ```
 

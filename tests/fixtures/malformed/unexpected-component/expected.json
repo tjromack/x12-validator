@@ -1,0 +1,36 @@
+{
+  "description": "A component separator in CLM01, which is not a composite.",
+  "primary": {
+    "code": "ele.unexpected_component",
+    "segment_index": 17,
+    "segment_id": "CLM",
+    "anchor": "at",
+    "element": 1,
+    "component": 2,
+    "repetition": null
+  },
+  "findings": [
+    {
+      "code": "ele.unexpected_component",
+      "severity": "error",
+      "segment_index": 17,
+      "segment_id": "CLM",
+      "anchor": "at",
+      "element": 1,
+      "component": 2,
+      "repetition": null,
+      "offset": 486,
+      "expected": null,
+      "actual": ":",
+      "group_control": "1",
+      "transaction_control": "0001",
+      "position_in_set": 15,
+      "loop": "2300",
+      "loop_path": [
+        "2000A",
+        "2000B",
+        "2300"
+      ]
+    }
+  ]
+}

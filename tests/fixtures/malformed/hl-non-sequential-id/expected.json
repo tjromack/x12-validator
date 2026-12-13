@@ -1,0 +1,35 @@
+{
+  "description": "Second HL is numbered 3.",
+  "primary": {
+    "code": "hl.non_sequential_id",
+    "segment_index": 13,
+    "segment_id": "HL",
+    "anchor": "at",
+    "element": 1,
+    "component": null,
+    "repetition": null
+  },
+  "findings": [
+    {
+      "code": "hl.non_sequential_id",
+      "severity": "error",
+      "segment_index": 13,
+      "segment_id": "HL",
+      "anchor": "at",
+      "element": 1,
+      "component": null,
+      "repetition": null,
+      "offset": 412,
+      "expected": "2",
+      "actual": "3",
+      "group_control": "1",
+      "transaction_control": "0001",
+      "position_in_set": 11,
+      "loop": "2000B",
+      "loop_path": [
+        "2000A",
+        "2000B"
+      ]
+    }
+  ]
+}

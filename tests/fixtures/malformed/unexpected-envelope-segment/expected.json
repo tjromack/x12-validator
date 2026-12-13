@@ -1,0 +1,32 @@
+{
+  "description": "A second GE with no open group.",
+  "primary": {
+    "code": "env.unexpected_envelope_segment",
+    "segment_index": 24,
+    "segment_id": "GE",
+    "anchor": "at",
+    "element": null,
+    "component": null,
+    "repetition": null
+  },
+  "findings": [
+    {
+      "code": "env.unexpected_envelope_segment",
+      "severity": "error",
+      "segment_index": 24,
+      "segment_id": "GE",
+      "anchor": "at",
+      "element": null,
+      "component": null,
+      "repetition": null,
+      "offset": 576,
+      "expected": null,
+      "actual": "GE",
+      "group_control": null,
+      "transaction_control": null,
+      "position_in_set": null,
+      "loop": null,
+      "loop_path": []
+    }
+  ]
+}

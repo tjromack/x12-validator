@@ -1,0 +1,35 @@
+{
+  "description": "Billing provider N4 is missing.",
+  "primary": {
+    "code": "seg.missing_required",
+    "segment_index": 11,
+    "segment_id": "REF",
+    "anchor": "before",
+    "element": null,
+    "component": null,
+    "repetition": null
+  },
+  "findings": [
+    {
+      "code": "seg.missing_required",
+      "severity": "error",
+      "segment_index": 11,
+      "segment_id": "REF",
+      "anchor": "before",
+      "element": null,
+      "component": null,
+      "repetition": null,
+      "offset": 376,
+      "expected": "N4",
+      "actual": null,
+      "group_control": "1",
+      "transaction_control": "0001",
+      "position_in_set": 9,
+      "loop": "2010AA",
+      "loop_path": [
+        "2000A",
+        "2010AA"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "description": "No IEA trailer.",
+  "primary": {
+    "code": "env.missing_iea",
+    "segment_index": 23,
+    "segment_id": "GE",
+    "anchor": "after",
+    "element": null,
+    "component": null,
+    "repetition": null
+  },
+  "findings": [
+    {
+      "code": "env.missing_iea",
+      "severity": "error",
+      "segment_index": 23,
+      "segment_id": "GE",
+      "anchor": "after",
+      "element": null,
+      "component": null,
+      "repetition": null,
+      "offset": 568,
+      "expected": "IEA",
+      "actual": null,
+      "group_control": "1",
+      "transaction_control": null,
+      "position_in_set": null,
+      "loop": null,
+      "loop_path": []
+    }
+  ]
+}

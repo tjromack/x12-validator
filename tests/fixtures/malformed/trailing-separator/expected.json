@@ -1,0 +1,35 @@
+{
+  "description": "N4 ends with an empty trailing element (warning only).",
+  "primary": {
+    "code": "ele.trailing_separator",
+    "segment_index": 11,
+    "segment_id": "N4",
+    "anchor": "at",
+    "element": 3,
+    "component": null,
+    "repetition": null
+  },
+  "findings": [
+    {
+      "code": "ele.trailing_separator",
+      "severity": "warning",
+      "segment_index": 11,
+      "segment_id": "N4",
+      "anchor": "at",
+      "element": 3,
+      "component": null,
+      "repetition": null,
+      "offset": 389,
+      "expected": null,
+      "actual": null,
+      "group_control": "1",
+      "transaction_control": "0001",
+      "position_in_set": 9,
+      "loop": "2010AA",
+      "loop_path": [
+        "2000A",
+        "2010AA"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+{
+  "description": "2010BB before 2010BA: same-position sibling loops are unordered (design 02 \u00a74.4), so this must stay clean.",
+  "primary": null,
+  "findings": []
+}

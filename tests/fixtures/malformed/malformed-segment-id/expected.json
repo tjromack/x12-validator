@@ -1,0 +1,56 @@
+{
+  "description": "Lower-case segment ID.",
+  "primary": {
+    "code": "tok.malformed_segment_id",
+    "segment_index": 10,
+    "segment_id": "n3",
+    "anchor": "at",
+    "element": null,
+    "component": null,
+    "repetition": null
+  },
+  "findings": [
+    {
+      "code": "tok.malformed_segment_id",
+      "severity": "error",
+      "segment_index": 10,
+      "segment_id": "n3",
+      "anchor": "at",
+      "element": null,
+      "component": null,
+      "repetition": null,
+      "offset": 356,
+      "expected": null,
+      "actual": "n3",
+      "group_control": "1",
+      "transaction_control": "0001",
+      "position_in_set": 8,
+      "loop": "2010AA",
+      "loop_path": [
+        "2000A",
+        "2010AA"
+      ]
+    },
+    {
+      "code": "seg.missing_required",
+      "severity": "error",
+      "segment_index": 11,
+      "segment_id": "N4",
+      "anchor": "before",
+      "element": null,
+      "component": null,
+      "repetition": null,
+      "offset": 376,
+      "expected": "N3",
+      "actual": null,
+      "group_control": "1",
+      "transaction_control": "0001",
+      "position_in_set": 9,
+      "loop": "2010AA",
+      "loop_path": [
+        "2000A",
+        "2010AA"
+      ]
+    }
+  ]
+}
