@@ -1,4 +1,4 @@
-"""VERIFICATION.md is generated, never hand-edited: it must equal what the script
+"""VERIFICATION.md, README blocks and docs/card.md are generated, never hand-edited: it must equal what the script
 computes now, and every mutation survivor must carry a reviewed reason."""
 
 from __future__ import annotations
@@ -16,9 +16,11 @@ def test_no_unreviewed_mutation_survivors():
     assert verify_report.unreviewed() == []
 
 
-def test_published_verification_is_current():
-    assert verify_report.OUT.read_text(encoding="utf-8") == verify_report.render(), \
-        "run: python tools/verify_report.py --write"
+def test_published_numbers_are_current():
+    """VERIFICATION.md, the README's sample output and numbers table, and the site card."""
+    for path, text in verify_report.outputs().items():
+        assert path.read_text(encoding="utf-8") == text, \
+            f"{path.name} is stale; run: python tools/verify_report.py --write"
 
 
 def test_reviewed_survivor_list_has_no_stale_entries():

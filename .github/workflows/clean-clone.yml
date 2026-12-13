@@ -1,0 +1,51 @@
+name: clean-clone
+
+# Gate 1: from a fresh checkout, the try-it command works with nothing installed,
+# the suite passes, and the installed package carries its dictionary.
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  cold-run:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        python: ["3.11", "3.13"]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+
+      - name: Try-it command, nothing installed (clean sample exits 0)
+        run: python -m x12validator samples/837p-full.x12
+
+      - name: Malformed input exits 1 and reports the position
+        run: |
+          set +e
+          out=$(python -m x12validator tests/fixtures/malformed/out-of-order-loop/input.x12)
+          code=$?
+          set -e
+          echo "$out"
+          test "$code" -eq 1
+          echo "$out" | grep -q "loop.out_of_order .*seg 21 NM1"
+
+      - name: Test suite (fixtures, leak guard, published numbers current)
+        run: |
+          python -m pip install --quiet "pytest>=8"
+          python -m pytest -q
+
+      - name: Installed entry point finds the packaged dictionary
+        run: |
+          python -m pip install --quiet .
+          cd "$RUNNER_TEMP"
+          x12validator "$GITHUB_WORKSPACE/samples/837p-minimal.x12"
