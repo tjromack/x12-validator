@@ -1,9 +1,9 @@
-"""x12validator: structural validation of X12 837P / 835 interchanges.
+"""x12validator: structural validation of X12 837P interchanges (835 planned).
 
-The core (tokenizer and, later, validate) is standard-library only and does no I/O.
+The core (tokenize and validate) is standard-library only and does no I/O.
 """
 
-__version__ = "0.1.0.dev0"
+__version__ = "0.1.0"
 
 from .model import (Anchor, Delimiters, Element, Finding, Report, Segment, Severity,
                     TokenizeResult)

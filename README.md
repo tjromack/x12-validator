@@ -7,6 +7,13 @@ pinned to its segment and element position and its loop.**
 
 *Parsing and validating a rigid industry interchange format against its structural rules.*
 
+**Who it's for:** anyone who builds or tests software that writes or reads 837P files, such as a
+claims feed or a clearinghouse integration, and needs to know where a file is broken before a
+payer rejects it. It finds structural breaks only: whether the claim content is right is out of
+scope (see *What it does not do*).
+
+![Terminal output: a clean 837P sample with no findings, then a broken file whose subscriber loop is out of order, reported at segment 21 with its loop path](docs/img/report.svg)
+
 > ⚠️ **Synthetic data only.** This repository contains, and is tested against, **no real claim,
 > member, provider or payer data**. A test (`pytest -k leak`) fails the build if any fixture or
 > sample contains a value shaped like an NPI, TIN, SSN or phone number outside ranges that are
@@ -149,6 +156,7 @@ pytest -m release      # release gate: fails while any dictionary is draft-unver
 | `tests/fixtures/` | Generated clean and malformed cases (`input.x12` + `expected.json`) |
 | `samples/` | Clean synthetic files for the try-it path |
 | `DECISIONS.md` | Every scope and design decision, dated |
+| `docs/SELF-SCORE.md` | The build scored against the portfolio rubric, with evidence |
 
 ## Data and attribution
 
@@ -157,7 +165,8 @@ pytest -m release      # release gate: fails while any dictionary is draft-unver
 - The 837P loop skeleton is derived from the pyx12 project's map (BSD-style license). Segment
   shapes come from Stedi's public X12 005010 reference. Both are pinned by hash; citations and
   license notes are in [`tools/README.md`](tools/README.md).
-- License for this repository: [TKTK].
+- This repository is licensed under the [MIT License](LICENSE). The pyx12-derived data in the
+  dictionary keeps pyx12's own license terms (see `tools/README.md`).
 
 ---
 

@@ -38,7 +38,7 @@ not adjudication, not pricing, not implementation-guide conformance.
 - **CLI:** `argparse`, exits non-zero on findings, supports a machine-readable (JSON) and a
   human-readable report.
 - **Tests:** `pytest` over a fixtures tree (clean baselines + malformed cases).
-- **Thin web view:** *deferred / [TKTK]* — intended as a minimal FastAPI upload-and-report page
+- **Thin web view:** *deferred to v1.1 (DECISIONS.md, 2026-12-12)* — intended as a minimal FastAPI upload-and-report page
   (matches the suite's FastAPI pattern) or a static viewer. Not in v1 scope; confirm at design.
 
 > The only genuinely open stack decision is the web-view layer. The core + CLI are Python/stdlib.

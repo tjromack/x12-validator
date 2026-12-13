@@ -294,8 +294,8 @@ packaged JSON with `importlib.resources` and hands it in. The CLI and the web vi
 
 ## 7. Open questions
 
-- **Source and licensing**: policy agreed 2026-12-12 (DECISIONS.md). Still [TKTK]: the
-  specific citations. The full 005010X222A1 guide is copyrighted (X12). The
+- **Source and licensing**: policy agreed 2026-12-12 (DECISIONS.md). Citations resolved:
+  pyx12 and Stedi, each pinned by hash (`tools/README.md`). The full 005010X222A1 guide is copyrighted (X12). The
   dictionary must hold only the structural skeleton (IDs, order, usage, repeats, identifying
   qualifiers), each piece cited to a **public** source, such as published payer or CMS companion
   guides or public X12 example material. Exactly which sources are acceptable is the decision

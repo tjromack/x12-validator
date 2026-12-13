@@ -14,7 +14,9 @@ metrics).
 | 3 | `84776bf` | Dictionary format, generated 837P dictionary, segment-shape checks |
 | 4 | `11534c2` | Loop walker, HL pointer checks, loop context on findings |
 | 6 | `517a6e2` | Fixture suite, leak guard, generated verification report |
-| 7 | [TKTK] | README, clean-clone CI, card |
+| 7 | `8411f53` | README, clean-clone CI, card |
+| 7 fix | `fe4cf58` | Provenance hash pinned to the LF bytes (first CI run failed on Linux) |
+| Release | v0.1.0 | License, error analysis, screenshot, self-score, case-study draft |
 
 Design came before rule logic: the finding model and position contract
 (`docs/design/01-parsing-contract.md`) were agreed before any check existed. Every later
@@ -52,6 +54,15 @@ check, and every fixture assertion, depends on those positions.
    order, but they are qualifier-split variants of one base position. Requiring that order would
    flag valid files. The decision makes them unordered, and the cost is stated: that swap is
    accepted. *Check:* design 02 §4.4; `clean/837p-unordered-siblings`.
+7. **The first CI run failed on Linux on a hash computed on Windows.** The dictionary cites the
+   sha256 of the pinned source snapshot it was built from. That hash had been taken from a CRLF
+   working copy on Windows, and the committed blob is LF, so the provenance test failed on the
+   Ubuntu runners and passed on Windows. Fixed by marking `tools/sources/**` as `-text` in
+   `.gitattributes`, so the bytes are never converted, then rebuilding the dictionary from the LF
+   snapshot. *Caught by:* the clean-clone matrix (Linux and Windows). *Check:* commit `fe4cf58`.
+8. **Cascades, measured and now published.** The kept measurement (VERIFICATION.md §3) shows a
+   median of 1 finding per edit and a maximum of 11, from deleting the `CLM` that opens 2300.
+   This replaces item 2's unkept development numbers; quote §3, never item 2.
 
 ## Numbers you can quote (all from VERIFICATION.md; regenerate before quoting)
 
@@ -59,6 +70,8 @@ check, and every fixture assertion, depends on those positions.
 - 0 findings on 3 clean baselines.
 - 185/185 non-equivalent segment mutants detected, out of 199 generated; 14 reviewed as
   equivalent.
+- Error analysis (§3): 116/185 detected mutants produce exactly one finding; median 1, max 11;
+  181/185 have a finding at the edited segment, the other 4 one segment away.
 - Test suite: run `pytest` for the current count; don't hard-code it in the write-up.
 
 ## Honest limits to state in the write-up
@@ -68,9 +81,11 @@ check, and every fixture assertion, depends on those positions.
 - The dictionary is `draft-unverified` until it is reviewed against the implementation guide.
 - Situational ("required when …") rules and guide-added element requirements are out of scope.
 
-## Still needed from you
+## Resolved, and what is still open
 
-- [TKTK] Your own cold run from a fresh clone, on your machine: what you typed, what happened,
-  anything that tripped you. This is the case study's "what broke" from a stranger's seat.
-- [TKTK] Whether and when the dictionary leaves `draft-unverified`, and against what source.
-- [TKTK] The write-up link for the card (`docs/card.md`).
+- The dictionary ships `draft-unverified` in v0.1.0 (DECISIONS.md, 2026-12-13). It leaves draft
+  only after review against the guide or a CMS/MAC companion guide.
+- The case study is drafted in `docs/CASE-STUDY.md`. Placing it on the site follows
+  `docs/SITE-HANDOFF.md`.
+- [TKTK] The write-up link for the card (`docs/card.md`). It exists once the case study is
+  published on the site.

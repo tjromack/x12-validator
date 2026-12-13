@@ -10,3 +10,4 @@ docs/card.md text eol=lf
 README.md text eol=lf
 # Hashed byte-for-byte by the dictionary build: never convert line endings
 tools/sources/** -text
+docs/img/*.svg text eol=lf

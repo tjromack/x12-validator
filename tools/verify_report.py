@@ -14,11 +14,14 @@ from __future__ import annotations
 import io
 import json
 import re
+import statistics
 import sys
+from collections import Counter
 from contextlib import redirect_stdout
 from functools import lru_cache
 from dataclasses import dataclass
 from pathlib import Path
+from xml.sax.saxutils import escape
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
@@ -33,6 +36,7 @@ from x12validator.dictionaries import load_default  # noqa: E402
 OUT = ROOT / "VERIFICATION.md"
 README = ROOT / "README.md"
 CARD = ROOT / "docs" / "card.md"
+SHOT = ROOT / "docs" / "img" / "report.svg"
 POSITION = mf.POSITION
 
 # Mutants that produce no finding, with the reason each is a valid file under
@@ -71,30 +75,49 @@ REVIEWED_SURVIVORS = {
 
 
 @dataclass(frozen=True)
+class Hit:
+    """A detected mutant: its findings, and how far the nearest one is from the edit."""
+    desc: str
+    edited: str            # segment ID of the edited segment
+    codes: tuple[str, ...]
+    distance: int          # segments between the edit and the nearest finding
+    nearest: str           # that finding, as "code at seg N REF"
+
+
+@dataclass(frozen=True)
 class Sweep:
     baseline: str
     mutants: int
     survivors: tuple[str, ...]
+    hits: tuple[Hit, ...] = ()
 
     @property
     def detected(self) -> int:
         return self.mutants - len(self.survivors)
 
 
-def mutants(name: str, body: list[str]) -> list[tuple[str, list[str]]]:
+def edits(name: str, body: list[str]) -> list[tuple[str, list[str], frozenset[int]]]:
     """Every single-segment delete / duplicate, and every swap of adjacent distinct
     segments, of the transaction body. Segment numbers are the baseline's segment
-    indices (ISA = 1, so body[i] is seg i + 4)."""
+    indices (ISA = 1, so body[i] is seg i + 4). The third item is the edit site: the
+    mutant's segment indices where the edit is (after a delete, the segment that
+    moved up into the gap; after a duplicate, the copy; after a swap, both)."""
     out = []
     for i, s in enumerate(body):
         n = i + 4
-        out.append((f"{name}: delete seg {n} {s}", body[:i] + body[i + 1:]))
-        out.append((f"{name}: duplicate seg {n} {s}", body[:i + 1] + [s] + body[i + 1:]))
+        out.append((f"{name}: delete seg {n} {s}", body[:i] + body[i + 1:], frozenset({n})))
+        out.append((f"{name}: duplicate seg {n} {s}", body[:i + 1] + [s] + body[i + 1:],
+                    frozenset({n + 1})))
         if i + 1 < len(body) and body[i + 1] != s:
             m = list(body)
             m[i], m[i + 1] = m[i + 1], m[i]
-            out.append((f"{name}: swap seg {n} {s} / seg {n + 1} {body[i + 1]}", m))
+            out.append((f"{name}: swap seg {n} {s} / seg {n + 1} {body[i + 1]}", m,
+                        frozenset({n, n + 1})))
     return out
+
+
+def mutants(name: str, body: list[str]) -> list[tuple[str, list[str]]]:
+    return [(desc, m) for desc, m, _ in edits(name, body)]
 
 
 @lru_cache(maxsize=None)
@@ -108,12 +131,90 @@ def sweep(name: str, body: list[str]) -> Sweep:
 
 def _run_sweep(name: str, body: list[str]) -> Sweep:
     d = load_default()
-    ms = mutants(name, body)
-    # SE01 is recomputed for each mutant (envelope()), so the segment count can
-    # not be what catches a deletion or duplication: only structural rules can.
-    surv = tuple(desc for desc, m in ms
-                 if not validate(mf.encode(mf.text(mf.envelope(m))), d).findings)
-    return Sweep(name, len(ms), surv)
+    ms = edits(name, body)
+    surv, hits = [], []
+    for desc, m, site in ms:
+        # SE01 is recomputed for each mutant (envelope()), so the segment count can
+        # not be what catches a deletion or duplication: only structural rules can.
+        fs = validate(mf.encode(mf.text(mf.envelope(m))), d).findings
+        if not fs:
+            surv.append(desc)
+            continue
+        dist = [min(abs(f.segment_index - t) for t in site) for f in fs]
+        k = dist.index(min(dist))
+        f = fs[k]
+        hits.append(Hit(desc, desc.split(" seg ", 1)[1].split(" ", 2)[1].split("*")[0],
+                        tuple(x.code for x in fs), dist[k],
+                        f"`{f.code}` at seg {f.segment_index} {f.ref()}"))
+    return Sweep(name, len(ms), tuple(surv), tuple(hits))
+
+
+def _counted(codes: tuple[str, ...]) -> str:
+    return ", ".join(f"`{c}` ×{n}" if n > 1 else f"`{c}`"
+                     for c, n in Counter(codes).most_common())
+
+
+def error_analysis(sweeps: list[Sweep]) -> list[str]:
+    """§3: how many findings one defect produces, and where they land."""
+    hits = [h for s in sweeps for h in s.hits]
+    sizes = Counter(len(h.codes) for h in hits)
+    big = [h for h in hits if len(h.codes) >= 5]
+    # The prose below explains cascades by loop triggers; if a cascade ever comes
+    # from another segment, the explanation is stale and must be rewritten.
+    stale = {h.edited for h in big} - {"HL", "CLM", "SBR"}
+    if stale:
+        raise SystemExit(f"error-analysis prose is stale: cascades now also from {stale}")
+    near = [h for h in hits if h.distance == 0]
+    far = [h for h in hits if h.distance]
+    L = [
+        "## 3. Error analysis",
+        "",
+        f"How much one defect reports, and where. Computed over the {len(hits)} detected "
+        "mutants of §2: each is one edit to a clean file, so every finding it produces "
+        "traces to that edit.",
+        "",
+        "| Findings from one edit | Mutants |",
+        "|---|---|",
+    ]
+    L += [f"| {n} | {sizes[n]} |" for n in sorted(sizes)]
+    L += [
+        "",
+        f"Median {statistics.median(len(h.codes) for h in hits):g}, maximum "
+        f"{max(len(h.codes) for h in hits)}. **{sizes[1]}/{len(hits)}** mutants produce exactly "
+        f"one finding. The {len(big)} that produce 5 or more:",
+        "",
+        "| Mutant | Findings | Codes |",
+        "|---|---|---|",
+    ]
+    L += [f"| `{h.desc}` | {len(h.codes)} | {_counted(h.codes)} |"
+          for h in sorted(big, key=lambda h: (-len(h.codes), h.desc))]
+    L += [
+        "",
+        "Every one of them edits the first segment of a loop: an `HL`, the `CLM` that opens "
+        "2300, or the `SBR` that opens 2320. The walker does "
+        "not guess which loop was meant. It reports what no longer fits where it now stands "
+        "(segments with no place, loops out of order or over their repeat limit, required "
+        "parts now missing), and the HL pass reports a broken parent chain separately. Every finding in a cascade carries its own correct position; the "
+        "cost is that one missing segment reads as many problems, and the first finding, not "
+        "the count, is the one to act on.",
+        "",
+        f"**{len(near)}/{len(hits)}** mutants have a finding at the edited segment (for a swap, "
+        f"at either of the two). The other {len(far)}, with the finding nearest the edit:",
+        "",
+        "| Mutant | Nearest finding | Distance (segments) |",
+        "|---|---|---|",
+    ]
+    L += [f"| `{h.desc}` | {h.nearest} | {h.distance} |" for h in far]
+    L += [
+        "",
+        "Two causes. A deleted loop is reported where the walker learns it is absent: at "
+        "the segment that ends its parent loop or starts the next one. A moved segment that "
+        "is also valid where it lands is not an error there. For example, an `NM1*82` "
+        "swapped into 2320 is read as loop 2330D (other payer rendering provider), so the "
+        "finding comes at the next segment that no longer fits.",
+        "",
+    ]
+    return L
 
 
 def fixture_rows() -> list[dict]:
@@ -223,9 +324,9 @@ def render() -> str:
     ]
     for x in surv:
         L.append(f"| `{x}` | {REVIEWED_SURVIVORS.get(x, '**[TKTK] unreviewed**')} |")
+    L += [""] + error_analysis(sweeps)
     L += [
-        "",
-        "## 3. What these numbers do not show",
+        "## 4. What these numbers do not show",
         "",
         "- **Not real-world detection.** Every input is synthetic and built in this repo. "
         "No real-world file has been run, and the fixtures were written alongside the "
@@ -332,12 +433,66 @@ def render_card() -> str:
         "- **Status note:** 837P only; dictionary `draft-unverified`; 835 not yet supported.",
         "- **Write-up:** [TKTK] link to the /work case study",
         "",
+        "## Site entry (`buildOverrides` in the site's `src/data/builds.ts`)",
+        "",
+        "```ts",
+        "\t'x12-validator': {",
+        "\t\ttitle: 'x12-validator',",
+        "\t\ttryIt: {",
+        "\t\t\tlabel: 'python -m x12validator samples/837p-full.x12',",
+        "\t\t\thref: 'https://github.com/tjromack/x12-validator#quickstart-about-a-minute',",
+        "\t\t\tkind: 'install',",
+        "\t\t},",
+        "\t\tverifiedBy: [",
+        f"\t\t\t'{h['killed']}/{h['malformed']} malformed files caught at exact position',",
+        f"\t\t\t'{h['detected']}/{h['nonequiv']} non-equivalent mutants caught',",
+        f"\t\t\t'{h['clean_findings']} findings on clean files',",
+        "\t\t\t'clean-clone CI, Linux and Windows',",
+        "\t\t],",
+        "\t},",
+        "```",
+        "",
     ])
+
+
+def render_shot() -> str:
+    """The README's screenshot: the sample commands' real output, drawn as a terminal.
+    Generated (not captured) so it cannot drift from what the CLI prints."""
+    lines = []
+    for a in SAMPLE_COMMANDS:
+        lines += [f"$ python -m x12validator {' '.join(a)}", *cli(a).split("\n"), ""]
+    lines.pop()
+    cw, lh, pad, top = 7.8, 19, 18, 40
+    w = round(max(map(len, lines)) * cw + 2 * pad)
+    h = top + len(lines) * lh + pad
+    out = [
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" '
+        f'viewBox="0 0 {w} {h}" role="img" aria-label="x12validator output: a clean file '
+        'with no findings, then a broken file with one positioned error">',
+        f'<rect width="{w}" height="{h}" rx="8" fill="#1e1f24"/>',
+        '<circle cx="18" cy="16" r="5" fill="#ff5f57"/><circle cx="36" cy="16" r="5" '
+        'fill="#febc2e"/><circle cx="54" cy="16" r="5" fill="#28c840"/>',
+        '<g font-family="ui-monospace, SFMono-Regular, Consolas, Menlo, monospace" '
+        'font-size="13" fill="#d8dee9" xml:space="preserve">',
+    ]
+    for i, line in enumerate(lines):
+        y = top + i * lh + 13
+        if line.startswith("$ "):
+            body = f'<tspan fill="#8fd18f">$</tspan>{escape(line[1:])}'
+        elif line.startswith("error "):
+            body = f'<tspan fill="#ff7b72" font-weight="bold">error</tspan>{escape(line[5:])}'
+        elif line.startswith("dictionary:"):
+            body = f'<tspan fill="#8b93a7">{escape(line)}</tspan>'
+        else:
+            body = escape(line)
+        out.append(f'<text x="{pad}" y="{y}">{body}</text>')
+    out += ["</g>", "</svg>", ""]
+    return "\n".join(out)
 
 
 def outputs() -> dict[Path, str]:
     return {OUT: render(), README: render_readme(README.read_text(encoding="utf-8")),
-            CARD: render_card()}
+            CARD: render_card(), SHOT: render_shot()}
 
 
 def unreviewed() -> list[str]:

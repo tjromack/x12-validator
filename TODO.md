@@ -57,13 +57,19 @@ follow-up. Nothing is "done" until it ships with the fixture(s) that prove it. T
 ## Phase 7 — Ship artifacts (§09 definition of done)
 - [x] README final: what it does / for whom / what it does **not** do / quickstart / verification /
       limits. (Sample output and numbers are generated blocks.)
-- [~] Clean-clone **Action** (gate 1 as a badge) + a cold-run command on the card.
-      (`.github/workflows/clean-clone.yml` written; first green run needs a push. Card: `docs/card.md`.)
+- [x] Clean-clone **Action** (gate 1 as a badge) + a cold-run command on the card.
+      (`.github/workflows/clean-clone.yml`, green on Linux and Windows × 3.11/3.13. Card: `docs/card.md`.)
 - [x] `DECISIONS.md` current (stack, scope boundaries, web-view call, 837P-only v1).
-- [ ] Your own cold run captured for the case study's "what broke." (Build-side facts:
-      `docs/case-study-notes.md`.)
+- [x] License (MIT), v0.1.0, self-score against §01 (`docs/SELF-SCORE.md`).
+- [ ] Repo public, then an anonymous fresh-clone check of the try-it command.
 - [~] `/work` case study + `/builds` card (demonstrates line, verification pill, try-it, link).
-      (Card generated; case study and its link are yours.)
+      (Draft: `docs/CASE-STUDY.md`; placement: `docs/SITE-HANDOFF.md`. Link once published.)
+
+## Later (v0.2+)
+- [ ] 835 dictionary, clean baseline and fixtures (DECISIONS.md, 2026-12-13).
+- [ ] Dictionary review against the guide or a CMS/MAC companion guide → leave `draft-unverified`.
+- [ ] Run public 837P sample files from a cited source (gate 7 → 2; lifts the "no real-world file" limit).
+- [ ] Thin web view (v1.1).
 
 ---
 **Likely failure mode: scope creep toward semantic validation.** Hold v1 to *structure*. If it runs

@@ -99,3 +99,48 @@ fixtures, with no engine change.
 `tools/verify_report.py` writes VERIFICATION.md, the README's sample-output and numbers blocks,
 and `docs/card.md` from one computation. `tests/test_verification.py` fails if any of them
 differs from what the code produces now. A README number or sample can't drift from the code.
+
+## 2026-12-13 — License: MIT
+The repository is MIT-licensed, copyright Trevor J. Romack. A public portfolio repo with no license
+is "all rights reserved", so nobody could reuse it. MIT is short, and it sits easily beside the
+BSD-style license of the pyx12 data the dictionary derives from. That data keeps pyx12's terms
+(`tools/README.md`). Rejected: Apache-2.0. Its patent grant buys nothing for a structural
+validator, and it is longer to read.
+
+## 2026-12-13 — v0.1.0 ships with the dictionary `draft-unverified`
+v0.1.0 is released with the 837P dictionary still `draft-unverified`. `pytest -m release` stays red
+on purpose until the dictionary is reviewed against a second, independent source: the
+005010X222A1 guide itself, or a published CMS/MAC 837P companion guide. Reasons:
+- The playbook's P1 limits already exclude guide conformance and certification.
+- Every report, the README, VERIFICATION.md and the card name the draft status, so nothing claims
+  more than it is.
+- The review needs a source this build does not hold.
+
+Rejected: holding the release until the review is done. That blocks a finished build on a
+document that may cost money or time to obtain, and it changes no number the build publishes.
+The review, when it happens, is a dictionary version bump (design 02 §2), not an engine change.
+
+## 2026-12-13 — 835 stays out of v0.1.0
+This confirms the 2026-12-12 entry. P1 is the playbook's short stall-breaker build. 835 is a
+dictionary, a clean baseline and its fixtures, with no engine change, so it comes later as a
+minor version (v0.2.0). It is not a reason to hold v0.1.0.
+
+## 2026-12-13 — Leak-guard rule and survivor reasons re-reviewed; both stand
+The leak-guard ranges (2026-12-12 entry) are kept as they are. The 14 reviewed mutation survivors
+were re-checked against the dictionary. Each reason holds:
+- the PER and HI max-use limits;
+- the situational 2010BA N3/N4/DMG and 2300 DTP/REF;
+- the situational 2310B loop;
+- the unordered 2010BA/2010BB and 2330A/2330B pairs.
+
+## 2026-12-13 — Error analysis and README screenshot are generated too
+VERIFICATION.md §3 (findings per edit, the largest cascades, and where findings land relative to
+the edit) and `docs/img/report.svg` (the README's screenshot) are written by
+`tools/verify_report.py` and covered by the same staleness test. The cascade explanation in §3 is
+prose, so the generator guards it: if a cascade of 5 or more findings ever comes from a segment
+other than HL, CLM or SBR, generation fails until the prose is rewritten. The screenshot is drawn
+from the CLI's real output, not captured, so it can't show output the CLI no longer prints.
+
+## 2026-12-13 — CI actions moved to v7
+`actions/checkout` and `actions/setup-python` were moved from v4/v5 to v7, off the deprecated
+Node 20 runtime. The workflow is otherwise unchanged.
