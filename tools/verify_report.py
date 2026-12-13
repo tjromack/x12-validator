@@ -431,7 +431,7 @@ def render_card() -> str:
         "- **Try it:** `git clone https://github.com/tjromack/x12-validator.git && cd "
         "x12-validator && python -m x12validator samples/837p-full.x12`",
         "- **Status note:** 837P only; dictionary `draft-unverified`; 835 not yet supported.",
-        "- **Write-up:** [TKTK] link to the /work case study",
+        "- **Write-up:** https://tjromack.com/work/x12-validator/",
         "",
         "## Site entry (`buildOverrides` in the site's `src/data/builds.ts`)",
         "",

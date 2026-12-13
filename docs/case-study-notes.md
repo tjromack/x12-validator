@@ -87,5 +87,5 @@ check, and every fixture assertion, depends on those positions.
   only after review against the guide or a CMS/MAC companion guide.
 - The case study is drafted in `docs/CASE-STUDY.md`. Placing it on the site follows
   `docs/SITE-HANDOFF.md`.
-- [TKTK] The write-up link for the card (`docs/card.md`). It exists once the case study is
-  published on the site.
+- The case study is on the site at https://tjromack.com/work/x12-validator/ (site commit
+  `c61dd62`), and the card links it.

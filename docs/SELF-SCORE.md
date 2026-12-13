@@ -5,7 +5,7 @@ A new build needs 14 or more, with no zero on gates 1, 2, 4 or 6, and gate 7 is 
 Every piece of evidence is a file in this repo or a command that regenerates one. The scoring is
 strict: where a gate's score holds only under a condition, the condition is named.
 
-**Total: 15 / 16.** One condition is open: gate 6 holds only once the repository is public.
+**Total: 15 / 16.** The one condition, a public repository for gate 6, was met on 2026-12-13 (end of this page).
 
 | # | Gate | Score | Evidence |
 |---|---|:-:|---|
@@ -30,8 +30,10 @@ strict: where a gate's score holds only under a condition, the condition is name
 - **Gate 3.** The fixtures were written alongside the checker, so they are a regression floor,
   not an independent test set. VERIFICATION.md says so.
 
-## Publication checks (to do once the repo is public)
+## Publication checks (done 2026-12-13)
 
-1. An anonymous clone (`git -c credential.helper= clone https://github.com/tjromack/x12-validator.git`)
-   succeeds, and the try-it command exits 0 on the clean sample.
-2. The `clean-clone` badge on the README resolves for a logged-out reader.
+1. The repository is public. An anonymous clone (`git -c credential.helper= clone
+   https://github.com/tjromack/x12-validator.git`, no credentials) succeeded. The try-it command
+   exited 0 on the clean sample, and the out-of-order fixture exited 1 with `loop.out_of_order` at
+   seg 21.
+2. The `clean-clone` badge and the v0.1.0 release page return 200 to a logged-out request.

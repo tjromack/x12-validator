@@ -29,6 +29,5 @@ not a source of numbers: re-derive every number from this repo before it goes on
    ready to publish.
 2. Paste the *Site entry* block from `docs/card.md` into `buildOverrides`.
 3. `npx astro check` and `npm run build` must pass clean. A warning is a bug there.
-4. Replace the card's `[TKTK]` write-up link. The case study's URL is `/work/x12-validator`, if
-   that is how the site routes project slugs; check the routes. Make the edit in
-   `tools/verify_report.py` (`render_card`), then run `--write`.
+4. Done 2026-12-13: the card links https://tjromack.com/work/x12-validator/ (set in
+   `tools/verify_report.py`, `render_card`). Site commit `c61dd62`.

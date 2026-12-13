@@ -61,9 +61,9 @@ follow-up. Nothing is "done" until it ships with the fixture(s) that prove it. T
       (`.github/workflows/clean-clone.yml`, green on Linux and Windows × 3.11/3.13. Card: `docs/card.md`.)
 - [x] `DECISIONS.md` current (stack, scope boundaries, web-view call, 837P-only v1).
 - [x] License (MIT), v0.1.0, self-score against §01 (`docs/SELF-SCORE.md`).
-- [ ] Repo public, then an anonymous fresh-clone check of the try-it command.
-- [~] `/work` case study + `/builds` card (demonstrates line, verification pill, try-it, link).
-      (Draft: `docs/CASE-STUDY.md`; placement: `docs/SITE-HANDOFF.md`. Link once published.)
+- [x] Repo public (2026-12-13); an anonymous fresh clone runs the try-it command (exit 0 clean, exit 1 malformed).
+- [x] `/work` case study + `/builds` card (demonstrates line, verification pill, try-it, link).
+      (Site commit `c61dd62`: https://tjromack.com/work/x12-validator/.)
 
 ## Later (v0.2+)
 - [ ] 835 dictionary, clean baseline and fixtures (DECISIONS.md, 2026-12-13).
