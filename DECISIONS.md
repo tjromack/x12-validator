@@ -144,3 +144,31 @@ from the CLI's real output, not captured, so it can't show output the CLI no lon
 ## 2026-12-13 — CI actions moved to v7
 `actions/checkout` and `actions/setup-python` were moved from v4/v5 to v7, off the deprecated
 Node 20 runtime. The workflow is otherwise unchanged.
+
+## 2026-12-13 — Public test files: fetched by hash, never committed; another project's tests are the oracle
+Gate 7 is raised by running public 837P files from outside this repo. The source is the
+`005010X222A1` test resources of imsweb/x12-parser (BSD-3-Clause), pinned by commit and per-file
+sha256 in `tools/public-samples.json`. There are 23 files. The 999 files and the 837I file in the
+same directory are excluded.
+
+**Never committed.** The files hold values shaped like real identifiers (NPI, TIN, 10-digit
+phone), and pin 1 keeps any such value out of the repository. `tools/public_samples.py --fetch`
+downloads them into the gitignored `.cache/` and refuses any byte difference.
+`docs/PUBLIC-SAMPLES.md` publishes codes, positions, segment IDs, loop names and counts only, and
+the leak guard scans it.
+
+**Oracle.** That project's own tests assert specific errors for 12 of the files (26 named errors).
+They are transcribed with a link to each line and matched under one written rule per kind of error.
+imsweb reports no positions, so matching is by kind of error, segment and loop. A miss needs a
+hand-written reason. The one miss, `CLM05`, is a guide-level requirement and out of scope.
+
+**Rejected sources:**
+- pyx12's test data: a single 4010 837I only.
+- LinuxForHealth/x12: its 837P files declare `X222A2`, and several follow the guide's own worked
+  examples, whose copyright is X12's.
+
+**Rejected: committing the files with the leak guard relaxed for them.** That would put
+identifier-shaped values in the repo, which pin 1 forbids whatever their origin.
+
+**CI.** A `public-samples` job fetches the files and fails if the report or the README block
+differs from a fresh run. The main suite stays offline: those checks skip without the cache.

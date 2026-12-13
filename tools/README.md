@@ -29,5 +29,26 @@ rules are not, and the pyx12 XML itself is not committed.
 Stedi's public HIPAA 837 page (labelled X222A2), and all of them matched. The segment shapes come
 from a single source.
 
+## Public test files (gate 7)
+
+```bash
+python tools/public_samples.py --fetch   # download into .cache/, verified by sha256
+python tools/public_samples.py --write   # regenerate docs/PUBLIC-SAMPLES.md and the README block
+```
+
+| Input | What it gives | Pinned by |
+|---|---|---|
+| [imsweb/x12-parser](https://github.com/imsweb/x12-parser) `src/test/resources/837_5010/` @ `0ad82249` | 23 public 837P test files, and the errors that project's tests assert for 12 of them | commit + per-file sha256 in `public-samples.json` (refused if different) |
+
+**Attribution.** © Information Management Services, Inc., BSD-3-Clause
+([LICENSE](https://github.com/imsweb/x12-parser/blob/0ad82249c7b8caeb7b9d0a4333cfdf8923561ec8/LICENSE)).
+The files are never committed, and only finding codes, positions and counts derived from them are
+published. The error messages quoted in `docs/PUBLIC-SAMPLES.md` are short quotations from that
+project's tests, each linked to its line.
+
+**Not used.** pyx12's test data holds only a 4010 837I. LinuxForHealth/x12's 837P files declare
+`005010X222A2`, which v1 does not match, and several follow the implementation guide's own worked
+examples, whose copyright is X12's.
+
 The generator's transformations (wrapper flattening, merging variants that can't be told apart,
 the rule for when to keep a qualifier) are documented at the top of `build_837p_dictionary.py`.

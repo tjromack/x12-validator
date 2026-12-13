@@ -64,12 +64,21 @@ check, and every fixture assertion, depends on those positions.
    median of 1 finding per edit and a maximum of 11, from deleting the `CLM` that opens 2300.
    This replaces item 2's unkept development numbers; quote §3, never item 2.
 
+9. **The other parser's "valid" files are not valid.** imsweb/x12-parser's `x12_valid.txt` and
+   `x12_no_errors.txt` (the latter asserted error-free by that project's tests) draw `SE01` and
+   `HL` findings here. A plain recount confirms them: every file declares `SE*25` whatever its
+   length, and HL IDs restart (`1, 2, 2`). imsweb doesn't reconcile counts or check HL numbering.
+   *Check:* `docs/PUBLIC-SAMPLES.md` §1, the *Recount* column.
+
 ## Numbers you can quote (all from VERIFICATION.md; regenerate before quoting)
 
 - 40/40 malformed fixtures killed at the exact position; 40/40 finding codes covered.
 - 0 findings on 3 clean baselines.
 - 185/185 non-equivalent segment mutants detected, out of 199 generated; 14 reviewed as
   equivalent.
+- Public test files (`docs/PUBLIC-SAMPLES.md`): 23 files from imsweb/x12-parser; 25/26 of the
+  errors that project's tests name are reported here, in the loop they name; the miss is `CLM05`
+  (a guide-level requirement, out of scope).
 - Error analysis (§3): 116/185 detected mutants produce exactly one finding; median 1, max 11;
   181/185 have a finding at the edited segment, the other 4 one segment away.
 - Test suite: run `pytest` for the current count; don't hard-code it in the write-up.

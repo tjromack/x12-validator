@@ -68,7 +68,7 @@ follow-up. Nothing is "done" until it ships with the fixture(s) that prove it. T
 ## Later (v0.2+)
 - [ ] 835 dictionary, clean baseline and fixtures (DECISIONS.md, 2026-12-13).
 - [ ] Dictionary review against the guide or a CMS/MAC companion guide → leave `draft-unverified`.
-- [ ] Run public 837P sample files from a cited source (gate 7 → 2; lifts the "no real-world file" limit).
+- [x] Run public 837P files from a cited source: imsweb/x12-parser's test suite, 25/26 of its named errors reported (`docs/PUBLIC-SAMPLES.md`; gate 7 → 2).
 - [ ] Thin web view (v1.1).
 
 ---

@@ -12,3 +12,6 @@ dist/
 .DS_Store
 Thumbs.db
 *.tmp
+
+# Public test files, fetched by tools/public_samples.py --fetch; never committed (pin 1)
+.cache/

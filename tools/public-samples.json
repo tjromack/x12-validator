@@ -1,0 +1,33 @@
+{
+  "_comment": "Public 837P (005010X222A1) test files run by tools/public_samples.py. Bytes are fetched into .cache/ and verified by sha256; they are never committed (CLAUDE.md pin 1). Excluded from the same directory: x12_999_accepted.txt and x12_999_rejected.txt (999 acknowledgments, not 837P) and x223-test.txt (837I, 005010X223A2).",
+  "repo": "imsweb/x12-parser",
+  "license": "BSD-3-Clause",
+  "license_url": "https://github.com/imsweb/x12-parser/blob/0ad82249c7b8caeb7b9d0a4333cfdf8923561ec8/LICENSE",
+  "commit": "0ad82249c7b8caeb7b9d0a4333cfdf8923561ec8",
+  "path": "src/test/resources/837_5010",
+  "files": {
+    "x12_ambiguous_loop.txt": "e99ecdbced10f07283bd826199c80a0deabad3d0616717b7c9718e1c6f8dc027",
+    "x12_bad_first_line.txt": "4fc739680e91121f5210a75c84e3cc85fcb5d256297e98d81d47a951b3fe3a45",
+    "x12_bad_segment_identifier.txt": "c7bb04708a185af7e521ac8afba0190e9047e3af716f8f212c5fd0b56d345402",
+    "x12_bad_valid_code.txt": "77b7191de020b835ce9f6df5f6d691aa38c6e4fe209bebb69c16c0a6577daccc",
+    "x12_complex.txt": "b427000a63aa7a3da0860ef7bffa43bba41ba758af7bf4fd0513652a5d5abf51",
+    "x12_loop_errors1_exceeds_max_1_parent.txt": "a30110f82526b408ab8a50559fe95c51d27ced555cfd9c16b152ec1b4d78469a",
+    "x12_loop_errors2_exceeds_max_repeats_multiple_parents.txt": "830e12ee4619d9c409ea29508688298dc75c3af2fb6fa20866532846d4add070",
+    "x12_loop_errors3_missing_loops.txt": "7c22188d3909be8b59818c71e44ab256f09940f2cb599ab92b3daf3357e6371c",
+    "x12_many_claims.txt": "b64a391873ee4d3bbdd1654e468feb3e2615d73041a11531b284b7ab6f305df4",
+    "x12_missing_elements.txt": "cb1a755029b18182e542ec97a995bbe4c91e1bc869f29f7f42f6bbff583ca9e3",
+    "x12_missing_required_loop_in_one_repeat.txt": "d4e39ba3dc4d4fbb6acaa8cd2861447324f1486f635bb2ff82eb9ebec4f6b4b7",
+    "x12_missing_required_loops_mult_repeats.txt": "890e89488591e5f6ca3fae7a6ef7bd6ebbcb7822997cf2aaf032628fbac38595",
+    "x12_multiple_gs.txt": "3b170143ffadd36bb734ea9a5f828d137fcbe524b53521c4beab130759b154d9",
+    "x12_multiple_isa.txt": "6771f44f52b5aae64637dd64105e26132800fb106f620abd9acdf3d9333a616f",
+    "x12_multiple_st.txt": "345bae4cc715640e4fad3087fc30d8e8df4bc0db1c4a7f682b50cd03cdadf2a1",
+    "x12_multiple_transactions.txt": "ae26809837ee9d0a5cc79f55568260f8cfc1de4df2a5ec208ba5a6958c6360df",
+    "x12_no_errors.txt": "d47165178e4a11f3d20a5f69ac80c7d852563d894b727d498f4f35ff7859f895",
+    "x12_no_isa_line.txt": "a86ffb327bf97246dc49c871e2ead82a13d52392712499eaace6da26f3e550f9",
+    "x12_segment_errors.txt": "7a5841b301a70d17dd2c319afdd28d87e426e7dbc1d9e389a862244b29edf39a",
+    "x12_segments_out_of_order.txt": "5f8c59a4984f401a43e64d410ec9c8e1cf334b58538f5d5fa4bbe4b852a098e3",
+    "x12_valid.txt": "f95902bace9e60d33e22fdc6a424f31ceff84adc167c37fe304d2f3c388b8f1d",
+    "x12_valid_different_separators.txt": "992c18522aab078d269fe8d351443be658d7cc7064a140e0bd651af0b4ba0108",
+    "x12_writer_test.txt": "747104163e7577255bceba5e4e48717aa3125597ade6193a7db8ac60db7e63f8"
+  }
+}

@@ -13,12 +13,12 @@ lenses:
 demonstrates: Parsing and validating a rigid industry interchange format against its structural rules.
 featured: false
 order: 100
-draft: true
+draft: false
 repo: https://github.com/tjromack/x12-validator
 ---
 
 {/* Draft for src/content/projects/x12-validator.mdx. Every number below comes from
-    VERIFICATION.md in the repo at v0.1.0; regenerate it (python tools/verify_report.py)
+    VERIFICATION.md and docs/PUBLIC-SAMPLES.md in the repo; regenerate it (python tools/verify_report.py)
     before publishing and re-check each one. Placement steps: docs/SITE-HANDOFF.md. */}
 
 ## Overview
@@ -121,6 +121,7 @@ so none can drift from the code.
 | Finding codes that are the stated finding of at least one fixture | **40/40** |
 | Findings on clean baselines (3 files) | **0** |
 | Segment mutants detected, excluding 14 reviewed equivalent mutants | **185/185** |
+| Errors named by an independent project's tests, reported in the named loop | **25/26** |
 
 The mutation sweep takes every single-segment delete, every duplicate, and every swap of adjacent
 segments, across both clean baselines: 199 mutants. `SE01` is recomputed for each one, so the
@@ -136,8 +137,24 @@ The error analysis covers the 185 detected mutants:
   - In one, a swapped `NM1*82` is a valid loop where it lands (2330D, the other payer's rendering
     provider), so the error surfaces at the next segment.
 
+**Public files and an oracle this build did not write.** The fixtures were written alongside the
+checker, so they prove only that each check fires where it claims. For an outside measure, the
+validator was run after release on 23 public 837P test files from another project, imsweb's Java
+X12 parser (BSD-3-Clause). It uses that project's own test assertions as the oracle. Its tests
+name 26 specific errors across 12 of the files, such as "N3 in loop 2010AA is required but not
+found" and "2010AA appears too many times". **25 of the 26** are reported here, in the loop they
+name. The miss is `CLM05`, which the implementation guide requires and the base standard does not,
+so it falls outside the stated scope.
+
+The run also turned up what the other parser doesn't check. Every one of its files declares
+`SE*25` whatever its length (one file holds 11,486 segments), and HL IDs restart within a
+transaction. Even the file its tests assert is error-free draws 4 findings here, and a plain
+recount confirms each one. The files are fetched by pinned hash and never committed, because they
+hold values shaped like real identifiers. Only codes, positions and counts are published.
+
 CI runs the try-it command from a fresh checkout with nothing installed, on Linux and Windows,
-under Python 3.11 and 3.13. Then it runs the suite and the installed entry point.
+under Python 3.11 and 3.13. Then it runs the suite and the installed entry point. A separate job
+fetches the public files and fails if the published run differs from a fresh one.
 
 ## What broke
 
@@ -178,8 +195,12 @@ behind it.
 **837P only.** An 835 remittance gets tokenizer and envelope checks and an "unsupported
 transaction" error.
 
-**Synthetic input only.** No real-world file has been run. The fixtures were written alongside the
-checker, so the 40/40 is a regression floor, not a detection rate on files from the field.
+**No production file has been run.** The fixtures are synthetic and were written alongside the
+checker, so the 40/40 is a regression floor. The public files are another project's test files,
+not claims a real submitter sent, and that project's assertions name a loop, not a position.
+
+**One interchange per file.** A file holding more than one interchange is validated up to the first
+`IEA`. The rest is reported, not checked: one public file holds 312 interchanges.
 
 ## What I'd do differently
 
@@ -194,4 +215,5 @@ once, after the fact. A findings-per-edit measure from day one would have shaped
 
 - Repository: [github.com/tjromack/x12-validator](https://github.com/tjromack/x12-validator)
 - Verification report: [`VERIFICATION.md`](https://github.com/tjromack/x12-validator/blob/main/VERIFICATION.md)
+- Public-file run: [`docs/PUBLIC-SAMPLES.md`](https://github.com/tjromack/x12-validator/blob/main/docs/PUBLIC-SAMPLES.md)
 - Decisions log: [`DECISIONS.md`](https://github.com/tjromack/x12-validator/blob/main/DECISIONS.md)

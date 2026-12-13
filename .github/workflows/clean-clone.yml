@@ -49,3 +49,25 @@ jobs:
           python -m pip install --quiet .
           cd "$RUNNER_TEMP"
           x12validator "$GITHUB_WORKSPACE/samples/837p-minimal.x12"
+
+  # Gate 7: public 837P test files from another project, fetched by pinned commit
+  # and sha256 (never committed; pin 1). Fails if docs/PUBLIC-SAMPLES.md or the
+  # README block differ from a fresh run, or if an oracle miss has no reason.
+  public-samples:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - name: Fetch the pinned public files (verified by sha256)
+        run: python tools/public_samples.py --fetch
+      - name: Published report matches a fresh run
+        run: python tools/public_samples.py
+      - name: Public-file checks, and the leak guard over the report
+        run: |
+          python -m pip install --quiet "pytest>=8"
+          python -m pytest -q -k "public or leak"

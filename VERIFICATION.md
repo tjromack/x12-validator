@@ -133,7 +133,7 @@ Two causes. A deleted loop is reported where the walker learns it is absent: at 
 
 ## 4. What these numbers do not show
 
-- **Not real-world detection.** Every input is synthetic and built in this repo. No real-world file has been run, and the fixtures were written alongside the checker. §1 is a regression floor: each check fires where it claims, and clean files stay clean.
+- **Not real-world detection.** Every input here is synthetic and built in this repo, and the fixtures were written alongside the checker. §1 is a regression floor: each check fires where it claims, and clean files stay clean. Public test files from another project, with that project's own assertions as the oracle, are in `docs/PUBLIC-SAMPLES.md`. No production file has been run.
 - **The dictionary is `draft-unverified`.** The loop skeleton and segment shapes come from cited public sources (`tools/README.md`) but are not yet reviewed against the implementation guide. A finding is only as right as the dictionary entry behind it.
 - **835 is not covered.** No 835 dictionary ships yet. An 835 file gets envelope checks only, and `env.unsupported_transaction`.
 - **Element values are not mutated.** The sweep moves whole segments. Requirements the implementation guide adds on top of the base standard (for example a name element the base standard leaves optional) are out of scope (pin 4) and would not be caught.

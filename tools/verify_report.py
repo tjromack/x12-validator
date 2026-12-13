@@ -328,10 +328,11 @@ def render() -> str:
     L += [
         "## 4. What these numbers do not show",
         "",
-        "- **Not real-world detection.** Every input is synthetic and built in this repo. "
-        "No real-world file has been run, and the fixtures were written alongside the "
-        "checker. §1 is a regression floor: each check fires where it claims, and clean "
-        "files stay clean.",
+        "- **Not real-world detection.** Every input here is synthetic and built in this "
+        "repo, and the fixtures were written alongside the checker. §1 is a regression floor: "
+        "each check fires where it claims, and clean files stay clean. Public test files "
+        "from another project, with that project's own assertions as the oracle, are in "
+        "`docs/PUBLIC-SAMPLES.md`. No production file has been run.",
         "- **The dictionary is `draft-unverified`.** The loop skeleton and segment shapes "
         "come from cited public sources (`tools/README.md`) but are not yet reviewed "
         "against the implementation guide. A finding is only as right as the dictionary "
@@ -412,8 +413,21 @@ def render_readme(current: str) -> str:
     return _replace_block(text, "sample", readme_sample())
 
 
+def public_agreement() -> tuple[int, int]:
+    """The independent-oracle result, read from the README's public block. That block
+    is written by tools/public_samples.py, and CI's public-samples job fails if it
+    differs from a fresh run on the fetched files; reading it here keeps this script
+    (and the main suite) offline."""
+    m = re.search(r"<!-- public:start.*?\*\*(\d+)/(\d+)\*\* of the errors",
+                  README.read_text(encoding="utf-8"), re.S)
+    if not m:
+        raise SystemExit("README.md public block has no agreement figure")
+    return int(m.group(1)), int(m.group(2))
+
+
 def render_card() -> str:
     h = headline()
+    pm, pa = public_agreement()
     return "\n".join([
         "# Card: x12-validator (/builds)",
         "",
@@ -426,6 +440,7 @@ def render_card() -> str:
         f"- **Verification pills:** `{h['killed']}/{h['malformed']} malformed fixtures caught "
         f"at the exact position` · `{h['clean_findings']} findings on clean baselines` · "
         f"`{h['detected']}/{h['nonequiv']} non-equivalent segment mutants detected` · "
+        f"`{pm}/{pa} errors named by an independent test suite reported` · "
         "`synthetic data only, "
         "leak-guarded`",
         "- **Try it:** `git clone https://github.com/tjromack/x12-validator.git && cd "
@@ -446,7 +461,7 @@ def render_card() -> str:
         "\t\tverifiedBy: [",
         f"\t\t\t'{h['killed']}/{h['malformed']} malformed files caught at exact position',",
         f"\t\t\t'{h['detected']}/{h['nonequiv']} non-equivalent mutants caught',",
-        f"\t\t\t'{h['clean_findings']} findings on clean files',",
+        f"\t\t\t'{pm}/{pa} errors from an independent suite found',",
         "\t\t\t'clean-clone CI, Linux and Windows',",
         "\t\t],",
         "\t},",
