@@ -8,3 +8,5 @@ samples/**/*.x12 -text
 VERIFICATION.md text eol=lf
 docs/card.md text eol=lf
 README.md text eol=lf
+# Hashed byte-for-byte by the dictionary build: never convert line endings
+tools/sources/** -text
