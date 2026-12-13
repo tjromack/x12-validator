@@ -63,3 +63,43 @@ def check_invariants(result: TokenizeResult) -> None:
         if f.component is not None or f.repetition is not None:
             assert f.element is not None, f
         assert f.message, f
+
+
+def mini_dictionary(**overrides: object) -> dict:
+    """A small, self-consistent dictionary object for unit tests (not real 837P data)."""
+    d = {
+        "format": 1, "id": "test-837", "version": "0.0.1", "status": "draft-unverified",
+        "transaction_set": "837", "x12_release": "005010", "guide_ref": "TEST",
+        "match": {"ST01": "837"},
+        "provenance": {"sources": {"T": "unit-test fixture"}},
+        "segments": {
+            "ST": {"max_elements": 3, "mandatory": [1, 2], "src": "T"},
+            "SE": {"max_elements": 2, "mandatory": [1, 2], "src": "T"},
+            "BHT": {"max_elements": 6, "mandatory": [1, 2], "src": "T"},
+            "HL": {"max_elements": 4, "mandatory": [1, 3], "src": "T"},
+            "NM1": {"max_elements": 12, "mandatory": [1, 2], "src": "T"},
+            "HI": {"max_elements": 12, "mandatory": [1], "composites": list(range(1, 13)),
+                   "src": "T"},
+            "DMG": {"max_elements": 11, "composites": [5], "repeatable": [5], "src": "T"},
+        },
+        "loops": {
+            "2000A": {"name": "level", "trigger": {"segment": "HL",
+                                                   "values": [{"element": 3, "in": ["20"]}]},
+                      "body": [{"segment": "HL", "usage": "R",
+                                "values": [{"element": 3, "in": ["20"]}]},
+                               {"loop": "2010AA", "usage": "R"}]},
+            "2010AA": {"name": "name", "trigger": {"segment": "NM1",
+                                                   "values": [{"element": 1, "in": ["85"]}]},
+                       "body": [{"segment": "NM1", "usage": "R",
+                                 "values": [{"element": 1, "in": ["85"]}]},
+                                {"segment": "HI", "usage": "S"},
+                                {"segment": "DMG", "usage": "S"}]},
+        },
+        "hierarchy": {"levels": {"20": {"loop": "2000A", "parents": []}}},
+        "transaction": {"body": [{"segment": "ST", "usage": "R"},
+                                 {"segment": "BHT", "usage": "R"},
+                                 {"loop": "2000A", "usage": "R", "repeat": None},
+                                 {"segment": "SE", "usage": "R"}]},
+    }
+    d.update(overrides)
+    return d

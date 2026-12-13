@@ -33,3 +33,19 @@ position. (design 01 §6)
 When the delimiters cannot be determined (`tok.no_isa`, `tok.bad_delimiters`), no segments exist,
 so the finding is pinned to `segment_index` 1 (the would-be ISA) by convention. This is the only
 case where a finding does not point at a tokenized segment. (design 01 §5)
+
+## 2026-12-12 — Checks that depend on loop placement move to Phase 4
+Qualifier checks (`ele.bad_qualifier`), required-segment presence, `max_use` and
+`seg.not_allowed_here` depend on which loop a segment is in, and only the loop walker knows that.
+So they ship with the walker in Phase 4. Phase 3 covers the dictionary (format, loader, integrity
+rules) and the checks that hold wherever a segment appears: recognized ID, element count,
+base-standard mandatory elements, and where component or repetition separators may appear.
+
+## 2026-12-12 — Base segment shapes sourced from Stedi's public 005010 reference
+`max_elements`, `mandatory`, `composites` and `repeatable` for the 45 segments used by 837P
+come from Stedi's public X12 Release 5010 segment pages
+(`https://www.stedi.com/edi/x12-005010/segment/<ID>`), one URL per segment, cited in the
+dictionary. **Single source, not yet cross-checked against a second one.** Several values
+corrected design-doc guesses: base `CLM` mandates only CLM01, and `N4` has no mandatory
+elements. Requirements the implementation guide adds on top of the base standard are not
+encoded. Encoding them would be IG conformance (pin 4).

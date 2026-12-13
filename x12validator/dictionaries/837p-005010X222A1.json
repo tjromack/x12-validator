@@ -1,0 +1,3465 @@
+{
+ "format": 1,
+ "id": "837p-005010X222A1",
+ "version": "0.1.0",
+ "status": "draft-unverified",
+ "transaction_set": "837",
+ "x12_release": "005010",
+ "guide_ref": "005010X222A1",
+ "match": {
+  "ST01": "837",
+  "ST03": "005010X222A1"
+ },
+ "provenance": {
+  "generated_by": "tools/build_837p_dictionary.py",
+  "sources": {
+   "stedi-005010": "Stedi X12 Release 5010 public segment reference, https://www.stedi.com/edi/x12-005010/segment/<ID>; snapshot tools/sources/005010-segment-shapes.json sha256 ceaa269165b60b62ad39ce1d1cfea1906e4ff682889082942447f54914e9a276",
+   "pyx12-x222a1": "pyx12 map https://raw.githubusercontent.com/azoner/pyx12/e180324eeb2abab4e29dee181f4f053f134652de/pyx12/map/837.5010.X222.A1.xml sha256 f05e32206aa2301ecfe9509534a2f152be5ada626244d44dc6e6636da4090436. pyx12 (c) John Holland, BSD-style license: https://github.com/azoner/pyx12/blob/e180324eeb2abab4e29dee181f4f053f134652de/LICENSE.txt"
+  },
+  "cross_checks": [
+   "Loop usage/repeat and segment usage/max_use compared against Stedi public HIPAA page https://www.stedi.com/edi/hipaa/transaction-set/837-Q1 (labelled X222A2): all matched."
+  ],
+  "scope_note": "Structural skeleton only: loop IDs, segment order and position, usage, repeats, identifying qualifiers. Not a transcription of the implementation guide and not a conformance claim."
+ },
+ "segments": {
+  "AMT": {
+   "max_elements": 3,
+   "mandatory": [
+    1,
+    2
+   ],
+   "composites": [],
+   "repeatable": [],
+   "src": "stedi-005010",
+   "url": "https://www.stedi.com/edi/x12-005010/segment/AMT"
+  },
+  "BHT": {
+   "max_elements": 6,
+   "mandatory": [
+    1,
+    2
+   ],
+   "composites": [],
+   "repeatable": [],
+   "src": "stedi-005010",
+   "url": "https://www.stedi.com/edi/x12-005010/segment/BHT"
+  },
+  "CAS": {
+   "max_elements": 19,
+   "mandatory": [
+    1,
+    2,
+    3
+   ],
+   "composites": [],
+   "repeatable": [],
+   "src": "stedi-005010",
+   "url": "https://www.stedi.com/edi/x12-005010/segment/CAS"
+  },
+  "CLM": {
+   "max_elements": 20,
+   "mandatory": [
+    1
+   ],
+   "composites": [
+    5,
+    11
+   ],
+   "repeatable": [],
+   "src": "stedi-005010",
+   "url": "https://www.stedi.com/edi/x12-005010/segment/CLM"
+  },
+  "CN1": {
+   "max_elements": 6,
+   "mandatory": [
+    1
+   ],
+   "composites": [],
+   "repeatable": [],
+   "src": "stedi-005010",
+   "url": "https://www.stedi.com/edi/x12-005010/segment/CN1"
+  },
+  "CR1": {
+   "max_elements": 10,
+   "mandatory": [],
+   "composites": [],
+   "repeatable": [],
+   "src": "stedi-005010",
+   "url": "https://www.stedi.com/edi/x12-005010/segment/CR1"
+  },
+  "CR2": {
+   "max_elements": 12,
+   "mandatory": [],
+   "composites": [],
+   "repeatable": [],
+   "src": "stedi-005010",
+   "url": "https://www.stedi.com/edi/x12-005010/segment/CR2"
+  },
+  "CR3": {
+   "max_elements": 5,
+   "mandatory": [],
+   "composites": [],
+   "repeatable": [],
+   "src": "stedi-005010",
+   "url": "https://www.stedi.com/edi/x12-005010/segment/CR3"
+  },
+  "CRC": {
+   "max_elements": 7,
+   "mandatory": [
+    1,
+    2,
+    3
+   ],
+   "composites": [],
+   "repeatable": [],
+   "src": "stedi-005010",
+   "url": "https://www.stedi.com/edi/x12-005010/segment/CRC"
+  },
+  "CTP": {
+   "max_elements": 11,
+   "mandatory": [],
+   "composites": [
+    5
+   ],
+   "repeatable": [],
+   "src": "stedi-005010",
+   "url": "https://www.stedi.com/edi/x12-005010/segment/CTP"
+  },
+  "CUR": {
+   "max_elements": 21,
+   "mandatory": [
+    1,
+    2
+   ],
+   "composites": [],
+   "repeatable": [],
+   "src": "stedi-005010",
+   "url": "https://www.stedi.com/edi/x12-005010/segment/CUR"
+  },
+  "DMG": {
+   "max_elements": 11,
+   "mandatory": [],
+   "composites": [
+    5
+   ],
+   "repeatable": [
+    5
+   ],
+   "src": "stedi-005010",
+   "url": "https://www.stedi.com/edi/x12-005010/segment/DMG"
+  },
+  "DTP": {
+   "max_elements": 3,
+   "mandatory": [
+    1,
+    2,
+    3
+   ],
+   "composites": [],
+   "repeatable": [],
+   "src": "stedi-005010",
+   "url": "https://www.stedi.com/edi/x12-005010/segment/DTP"
+  },
+  "FRM": {
+   "max_elements": 5,
+   "mandatory": [
+    1
+   ],
+   "composites": [],
+   "repeatable": [],
+   "src": "stedi-005010",
+   "url": "https://www.stedi.com/edi/x12-005010/segment/FRM"
+  },
+  "HCP": {
+   "max_elements": 15,
+   "mandatory": [],
+   "composites": [],
+   "repeatable": [],
+   "src": "stedi-005010",
+   "url": "https://www.stedi.com/edi/x12-005010/segment/HCP"
+  },
+  "HI": {
+   "max_elements": 12,
+   "mandatory": [
+    1
+   ],
+   "composites": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "repeatable": [],
+   "src": "stedi-005010",
+   "url": "https://www.stedi.com/edi/x12-005010/segment/HI"
+  },
+  "HL": {
+   "max_elements": 4,
+   "mandatory": [
+    1,
+    3
+   ],
+   "composites": [],
+   "repeatable": [],
+   "src": "stedi-005010",
+   "url": "https://www.stedi.com/edi/x12-005010/segment/HL"
+  },
+  "K3": {
+   "max_elements": 3,
+   "mandatory": [
+    1
+   ],
+   "composites": [
+    3
+   ],
+   "repeatable": [],
+   "src": "stedi-005010",
+   "url": "https://www.stedi.com/edi/x12-005010/segment/K3"
+  },
+  "LIN": {
+   "max_elements": 31,
+   "mandatory": [
+    2,
+    3
+   ],
+   "composites": [],
+   "repeatable": [],
+   "src": "stedi-005010",
+   "url": "https://www.stedi.com/edi/x12-005010/segment/LIN"
+  },
+  "LQ": {
+   "max_elements": 2,
+   "mandatory": [],
+   "composites": [],
+   "repeatable": [],
+   "src": "stedi-005010",
+   "url": "https://www.stedi.com/edi/x12-005010/segment/LQ"
+  },
+  "LX": {
+   "max_elements": 1,
+   "mandatory": [
+    1
+   ],
+   "composites": [],
+   "repeatable": [],
+   "src": "stedi-005010",
+   "url": "https://www.stedi.com/edi/x12-005010/segment/LX"
+  },
+  "MEA": {
+   "max_elements": 12,
+   "mandatory": [],
+   "composites": [
+    4
+   ],
+   "repeatable": [],
+   "src": "stedi-005010",
+   "url": "https://www.stedi.com/edi/x12-005010/segment/MEA"
+  },
+  "MOA": {
+   "max_elements": 9,
+   "mandatory": [],
+   "composites": [],
+   "repeatable": [],
+   "src": "stedi-005010",
+   "url": "https://www.stedi.com/edi/x12-005010/segment/MOA"
+  },
+  "N3": {
+   "max_elements": 2,
+   "mandatory": [
+    1
+   ],
+   "composites": [],
+   "repeatable": [],
+   "src": "stedi-005010",
+   "url": "https://www.stedi.com/edi/x12-005010/segment/N3"
+  },
+  "N4": {
+   "max_elements": 7,
+   "mandatory": [],
+   "composites": [],
+   "repeatable": [],
+   "src": "stedi-005010",
+   "url": "https://www.stedi.com/edi/x12-005010/segment/N4"
+  },
+  "NM1": {
+   "max_elements": 12,
+   "mandatory": [
+    1,
+    2
+   ],
+   "composites": [],
+   "repeatable": [],
+   "src": "stedi-005010",
+   "url": "https://www.stedi.com/edi/x12-005010/segment/NM1"
+  },
+  "NTE": {
+   "max_elements": 2,
+   "mandatory": [
+    2
+   ],
+   "composites": [],
+   "repeatable": [],
+   "src": "stedi-005010",
+   "url": "https://www.stedi.com/edi/x12-005010/segment/NTE"
+  },
+  "OI": {
+   "max_elements": 6,
+   "mandatory": [],
+   "composites": [],
+   "repeatable": [],
+   "src": "stedi-005010",
+   "url": "https://www.stedi.com/edi/x12-005010/segment/OI"
+  },
+  "PAT": {
+   "max_elements": 9,
+   "mandatory": [],
+   "composites": [],
+   "repeatable": [],
+   "src": "stedi-005010",
+   "url": "https://www.stedi.com/edi/x12-005010/segment/PAT"
+  },
+  "PER": {
+   "max_elements": 9,
+   "mandatory": [
+    1
+   ],
+   "composites": [],
+   "repeatable": [],
+   "src": "stedi-005010",
+   "url": "https://www.stedi.com/edi/x12-005010/segment/PER"
+  },
+  "PRV": {
+   "max_elements": 6,
+   "mandatory": [
+    1
+   ],
+   "composites": [
+    5
+   ],
+   "repeatable": [],
+   "src": "stedi-005010",
+   "url": "https://www.stedi.com/edi/x12-005010/segment/PRV"
+  },
+  "PS1": {
+   "max_elements": 3,
+   "mandatory": [
+    1,
+    2
+   ],
+   "composites": [],
+   "repeatable": [],
+   "src": "stedi-005010",
+   "url": "https://www.stedi.com/edi/x12-005010/segment/PS1"
+  },
+  "PWK": {
+   "max_elements": 9,
+   "mandatory": [
+    1
+   ],
+   "composites": [
+    8
+   ],
+   "repeatable": [],
+   "src": "stedi-005010",
+   "url": "https://www.stedi.com/edi/x12-005010/segment/PWK"
+  },
+  "QTY": {
+   "max_elements": 4,
+   "mandatory": [
+    1
+   ],
+   "composites": [
+    3
+   ],
+   "repeatable": [],
+   "src": "stedi-005010",
+   "url": "https://www.stedi.com/edi/x12-005010/segment/QTY"
+  },
+  "REF": {
+   "max_elements": 4,
+   "mandatory": [
+    1
+   ],
+   "composites": [
+    4
+   ],
+   "repeatable": [],
+   "src": "stedi-005010",
+   "url": "https://www.stedi.com/edi/x12-005010/segment/REF"
+  },
+  "SBR": {
+   "max_elements": 9,
+   "mandatory": [
+    1
+   ],
+   "composites": [],
+   "repeatable": [],
+   "src": "stedi-005010",
+   "url": "https://www.stedi.com/edi/x12-005010/segment/SBR"
+  },
+  "SE": {
+   "max_elements": 2,
+   "mandatory": [
+    1,
+    2
+   ],
+   "composites": [],
+   "repeatable": [],
+   "src": "stedi-005010",
+   "url": "https://www.stedi.com/edi/x12-005010/segment/SE"
+  },
+  "ST": {
+   "max_elements": 3,
+   "mandatory": [
+    1,
+    2
+   ],
+   "composites": [],
+   "repeatable": [],
+   "src": "stedi-005010",
+   "url": "https://www.stedi.com/edi/x12-005010/segment/ST"
+  },
+  "SV1": {
+   "max_elements": 21,
+   "mandatory": [
+    1
+   ],
+   "composites": [
+    1,
+    7
+   ],
+   "repeatable": [],
+   "src": "stedi-005010",
+   "url": "https://www.stedi.com/edi/x12-005010/segment/SV1"
+  },
+  "SV5": {
+   "max_elements": 7,
+   "mandatory": [
+    1,
+    2,
+    3
+   ],
+   "composites": [
+    1
+   ],
+   "repeatable": [],
+   "src": "stedi-005010",
+   "url": "https://www.stedi.com/edi/x12-005010/segment/SV5"
+  },
+  "SVD": {
+   "max_elements": 6,
+   "mandatory": [
+    1,
+    2
+   ],
+   "composites": [
+    3
+   ],
+   "repeatable": [],
+   "src": "stedi-005010",
+   "url": "https://www.stedi.com/edi/x12-005010/segment/SVD"
+  }
+ },
+ "loops": {
+  "1000A": {
+   "name": "Submitter Name",
+   "trigger": {
+    "segment": "NM1",
+    "values": [
+     {
+      "element": 1,
+      "in": [
+       "41"
+      ]
+     }
+    ]
+   },
+   "body": [
+    {
+     "segment": "NM1",
+     "usage": "R",
+     "max_use": 1,
+     "pos": "0200",
+     "values": [
+      {
+       "element": 1,
+       "in": [
+        "41"
+       ]
+      }
+     ]
+    },
+    {
+     "segment": "PER",
+     "usage": "R",
+     "max_use": 2,
+     "pos": "0450"
+    }
+   ]
+  },
+  "1000B": {
+   "name": "Receiver Name",
+   "trigger": {
+    "segment": "NM1",
+    "values": [
+     {
+      "element": 1,
+      "in": [
+       "40"
+      ]
+     }
+    ]
+   },
+   "body": [
+    {
+     "segment": "NM1",
+     "usage": "R",
+     "max_use": 1,
+     "pos": "0200",
+     "values": [
+      {
+       "element": 1,
+       "in": [
+        "40"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "2010AA": {
+   "name": "Billing Provider Name",
+   "trigger": {
+    "segment": "NM1",
+    "values": [
+     {
+      "element": 1,
+      "in": [
+       "85"
+      ]
+     }
+    ]
+   },
+   "body": [
+    {
+     "segment": "NM1",
+     "usage": "R",
+     "max_use": 1,
+     "pos": "0150",
+     "values": [
+      {
+       "element": 1,
+       "in": [
+        "85"
+       ]
+      }
+     ]
+    },
+    {
+     "segment": "N3",
+     "usage": "R",
+     "max_use": 1,
+     "pos": "0250"
+    },
+    {
+     "segment": "N4",
+     "usage": "R",
+     "max_use": 1,
+     "pos": "0300"
+    },
+    {
+     "segment": "REF",
+     "usage": "R",
+     "max_use": 1,
+     "pos": "0350",
+     "values": [
+      {
+       "element": 1,
+       "in": [
+        "EI",
+        "SY"
+       ]
+      }
+     ]
+    },
+    {
+     "segment": "REF",
+     "usage": "S",
+     "max_use": 2,
+     "pos": "0350",
+     "values": [
+      {
+       "element": 1,
+       "in": [
+        "0B",
+        "1G"
+       ]
+      }
+     ]
+    },
+    {
+     "segment": "PER",
+     "usage": "S",
+     "max_use": 2,
+     "pos": "0400"
+    }
+   ]
+  },
+  "2010AB": {
+   "name": "Pay-to Address Name",
+   "trigger": {
+    "segment": "NM1",
+    "values": [
+     {
+      "element": 1,
+      "in": [
+       "87"
+      ]
+     }
+    ]
+   },
+   "body": [
+    {
+     "segment": "NM1",
+     "usage": "R",
+     "max_use": 1,
+     "pos": "0150",
+     "values": [
+      {
+       "element": 1,
+       "in": [
+        "87"
+       ]
+      }
+     ]
+    },
+    {
+     "segment": "N3",
+     "usage": "R",
+     "max_use": 1,
+     "pos": "0250"
+    },
+    {
+     "segment": "N4",
+     "usage": "R",
+     "max_use": 1,
+     "pos": "0300"
+    }
+   ]
+  },
+  "2010AC": {
+   "name": "Pay-To Plan Name",
+   "trigger": {
+    "segment": "NM1",
+    "values": [
+     {
+      "element": 1,
+      "in": [
+       "PE"
+      ]
+     }
+    ]
+   },
+   "body": [
+    {
+     "segment": "NM1",
+     "usage": "R",
+     "max_use": 1,
+     "pos": "0150",
+     "values": [
+      {
+       "element": 1,
+       "in": [
+        "PE"
+       ]
+      }
+     ]
+    },
+    {
+     "segment": "N3",
+     "usage": "R",
+     "max_use": 1,
+     "pos": "0250"
+    },
+    {
+     "segment": "N4",
+     "usage": "R",
+     "max_use": 1,
+     "pos": "0300"
+    },
+    {
+     "segment": "REF",
+     "usage": "S",
+     "max_use": 1,
+     "pos": "0350",
+     "values": [
+      {
+       "element": 1,
+       "in": [
+        "2U",
+        "FY",
+        "NF"
+       ]
+      }
+     ]
+    },
+    {
+     "segment": "REF",
+     "usage": "R",
+     "max_use": 1,
+     "pos": "0350",
+     "values": [
+      {
+       "element": 1,
+       "in": [
+        "EI"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "2010BA": {
+   "name": "Subscriber Name",
+   "trigger": {
+    "segment": "NM1",
+    "values": [
+     {
+      "element": 1,
+      "in": [
+       "IL"
+      ]
+     }
+    ]
+   },
+   "body": [
+    {
+     "segment": "NM1",
+     "usage": "R",
+     "max_use": 1,
+     "pos": "0150",
+     "values": [
+      {
+       "element": 1,
+       "in": [
+        "IL"
+       ]
+      }
+     ]
+    },
+    {
+     "segment": "N3",
+     "usage": "S",
+     "max_use": 1,
+     "pos": "0250"
+    },
+    {
+     "segment": "N4",
+     "usage": "S",
+     "max_use": 1,
+     "pos": "0300"
+    },
+    {
+     "segment": "DMG",
+     "usage": "S",
+     "max_use": 1,
+     "pos": "0320"
+    },
+    {
+     "segment": "REF",
+     "usage": "S",
+     "max_use": 1,
+     "pos": "0350",
+     "values": [
+      {
+       "element": 1,
+       "in": [
+        "SY"
+       ]
+      }
+     ]
+    },
+    {
+     "segment": "REF",
+     "usage": "S",
+     "max_use": 1,
+     "pos": "0350",
+     "values": [
+      {
+       "element": 1,
+       "in": [
+        "Y4"
+       ]
+      }
+     ]
+    },
+    {
+     "segment": "PER",
+     "usage": "S",
+     "max_use": 1,
+     "pos": "0400"
+    }
+   ]
+  },
+  "2010BB": {
+   "name": "Payer Name",
+   "trigger": {
+    "segment": "NM1",
+    "values": [
+     {
+      "element": 1,
+      "in": [
+       "PR"
+      ]
+     }
+    ]
+   },
+   "body": [
+    {
+     "segment": "NM1",
+     "usage": "R",
+     "max_use": 1,
+     "pos": "0150",
+     "values": [
+      {
+       "element": 1,
+       "in": [
+        "PR"
+       ]
+      }
+     ]
+    },
+    {
+     "segment": "N3",
+     "usage": "S",
+     "max_use": 1,
+     "pos": "0250"
+    },
+    {
+     "segment": "N4",
+     "usage": "S",
+     "max_use": 1,
+     "pos": "0300"
+    },
+    {
+     "segment": "REF",
+     "usage": "S",
+     "max_use": 3,
+     "pos": "0350",
+     "values": [
+      {
+       "element": 1,
+       "in": [
+        "2U",
+        "EI",
+        "FY",
+        "NF"
+       ]
+      }
+     ]
+    },
+    {
+     "segment": "REF",
+     "usage": "S",
+     "max_use": 2,
+     "pos": "0350",
+     "values": [
+      {
+       "element": 1,
+       "in": [
+        "G2",
+        "LU"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "2310A": {
+   "name": "Referring Provider Name",
+   "trigger": {
+    "segment": "NM1",
+    "values": [
+     {
+      "element": 1,
+      "in": [
+       "DN",
+       "P3"
+      ]
+     }
+    ]
+   },
+   "body": [
+    {
+     "segment": "NM1",
+     "usage": "R",
+     "max_use": 1,
+     "pos": "2500",
+     "values": [
+      {
+       "element": 1,
+       "in": [
+        "DN",
+        "P3"
+       ]
+      }
+     ]
+    },
+    {
+     "segment": "REF",
+     "usage": "S",
+     "max_use": 3,
+     "pos": "2710"
+    }
+   ]
+  },
+  "2310B": {
+   "name": "Rendering Provider Name",
+   "trigger": {
+    "segment": "NM1",
+    "values": [
+     {
+      "element": 1,
+      "in": [
+       "82"
+      ]
+     }
+    ]
+   },
+   "body": [
+    {
+     "segment": "NM1",
+     "usage": "R",
+     "max_use": 1,
+     "pos": "2500",
+     "values": [
+      {
+       "element": 1,
+       "in": [
+        "82"
+       ]
+      }
+     ]
+    },
+    {
+     "segment": "PRV",
+     "usage": "S",
+     "max_use": 1,
+     "pos": "2550"
+    },
+    {
+     "segment": "REF",
+     "usage": "S",
+     "max_use": 4,
+     "pos": "2710"
+    }
+   ]
+  },
+  "2310C": {
+   "name": "Service Facility Location Name",
+   "trigger": {
+    "segment": "NM1",
+    "values": [
+     {
+      "element": 1,
+      "in": [
+       "77"
+      ]
+     }
+    ]
+   },
+   "body": [
+    {
+     "segment": "NM1",
+     "usage": "R",
+     "max_use": 1,
+     "pos": "2500",
+     "values": [
+      {
+       "element": 1,
+       "in": [
+        "77"
+       ]
+      }
+     ]
+    },
+    {
+     "segment": "N3",
+     "usage": "R",
+     "max_use": 1,
+     "pos": "2650"
+    },
+    {
+     "segment": "N4",
+     "usage": "R",
+     "max_use": 1,
+     "pos": "2700"
+    },
+    {
+     "segment": "REF",
+     "usage": "S",
+     "max_use": 3,
+     "pos": "2710"
+    },
+    {
+     "segment": "PER",
+     "usage": "S",
+     "max_use": 1,
+     "pos": "2750"
+    }
+   ]
+  },
+  "2310D": {
+   "name": "Supervising Provider Name",
+   "trigger": {
+    "segment": "NM1",
+    "values": [
+     {
+      "element": 1,
+      "in": [
+       "DQ"
+      ]
+     }
+    ]
+   },
+   "body": [
+    {
+     "segment": "NM1",
+     "usage": "R",
+     "max_use": 1,
+     "pos": "2500",
+     "values": [
+      {
+       "element": 1,
+       "in": [
+        "DQ"
+       ]
+      }
+     ]
+    },
+    {
+     "segment": "REF",
+     "usage": "S",
+     "max_use": 4,
+     "pos": "2710"
+    }
+   ]
+  },
+  "2310E": {
+   "name": "Ambulance Pick-up Location",
+   "trigger": {
+    "segment": "NM1",
+    "values": [
+     {
+      "element": 1,
+      "in": [
+       "PW"
+      ]
+     }
+    ]
+   },
+   "body": [
+    {
+     "segment": "NM1",
+     "usage": "R",
+     "max_use": 1,
+     "pos": "2500",
+     "values": [
+      {
+       "element": 1,
+       "in": [
+        "PW"
+       ]
+      }
+     ]
+    },
+    {
+     "segment": "N3",
+     "usage": "R",
+     "max_use": 1,
+     "pos": "2650"
+    },
+    {
+     "segment": "N4",
+     "usage": "R",
+     "max_use": 1,
+     "pos": "2700"
+    }
+   ]
+  },
+  "2310F": {
+   "name": "Ambulance Drop-off Location",
+   "trigger": {
+    "segment": "NM1",
+    "values": [
+     {
+      "element": 1,
+      "in": [
+       "45"
+      ]
+     }
+    ]
+   },
+   "body": [
+    {
+     "segment": "NM1",
+     "usage": "R",
+     "max_use": 1,
+     "pos": "2500",
+     "values": [
+      {
+       "element": 1,
+       "in": [
+        "45"
+       ]
+      }
+     ]
+    },
+    {
+     "segment": "N3",
+     "usage": "R",
+     "max_use": 1,
+     "pos": "2650"
+    },
+    {
+     "segment": "N4",
+     "usage": "R",
+     "max_use": 1,
+     "pos": "2700"
+    }
+   ]
+  },
+  "2330A": {
+   "name": "Other Subscriber Name",
+   "trigger": {
+    "segment": "NM1",
+    "values": [
+     {
+      "element": 1,
+      "in": [
+       "IL"
+      ]
+     }
+    ]
+   },
+   "body": [
+    {
+     "segment": "NM1",
+     "usage": "R",
+     "max_use": 1,
+     "pos": "3250",
+     "values": [
+      {
+       "element": 1,
+       "in": [
+        "IL"
+       ]
+      }
+     ]
+    },
+    {
+     "segment": "N3",
+     "usage": "S",
+     "max_use": 1,
+     "pos": "3320"
+    },
+    {
+     "segment": "N4",
+     "usage": "S",
+     "max_use": 1,
+     "pos": "3400"
+    },
+    {
+     "segment": "REF",
+     "usage": "S",
+     "max_use": 1,
+     "pos": "3550"
+    }
+   ]
+  },
+  "2330B": {
+   "name": "Other Payer Name",
+   "trigger": {
+    "segment": "NM1",
+    "values": [
+     {
+      "element": 1,
+      "in": [
+       "PR"
+      ]
+     }
+    ]
+   },
+   "body": [
+    {
+     "segment": "NM1",
+     "usage": "R",
+     "max_use": 1,
+     "pos": "3250",
+     "values": [
+      {
+       "element": 1,
+       "in": [
+        "PR"
+       ]
+      }
+     ]
+    },
+    {
+     "segment": "N3",
+     "usage": "S",
+     "max_use": 1,
+     "pos": "3320"
+    },
+    {
+     "segment": "N4",
+     "usage": "S",
+     "max_use": 1,
+     "pos": "3400"
+    },
+    {
+     "segment": "DTP",
+     "usage": "S",
+     "max_use": 1,
+     "pos": "3450"
+    },
+    {
+     "segment": "REF",
+     "usage": "S",
+     "max_use": 2,
+     "pos": "3550",
+     "values": [
+      {
+       "element": 1,
+       "in": [
+        "2U",
+        "EI",
+        "FY",
+        "NF"
+       ]
+      }
+     ]
+    },
+    {
+     "segment": "REF",
+     "usage": "S",
+     "max_use": 1,
+     "pos": "3550",
+     "values": [
+      {
+       "element": 1,
+       "in": [
+        "G1"
+       ]
+      }
+     ]
+    },
+    {
+     "segment": "REF",
+     "usage": "S",
+     "max_use": 1,
+     "pos": "3550",
+     "values": [
+      {
+       "element": 1,
+       "in": [
+        "9F"
+       ]
+      }
+     ]
+    },
+    {
+     "segment": "REF",
+     "usage": "S",
+     "max_use": 1,
+     "pos": "3550",
+     "values": [
+      {
+       "element": 1,
+       "in": [
+        "T4"
+       ]
+      }
+     ]
+    },
+    {
+     "segment": "REF",
+     "usage": "S",
+     "max_use": 1,
+     "pos": "3550",
+     "values": [
+      {
+       "element": 1,
+       "in": [
+        "F8"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "2330C": {
+   "name": "Other Payer Referring Provider",
+   "trigger": {
+    "segment": "NM1",
+    "values": [
+     {
+      "element": 1,
+      "in": [
+       "DN",
+       "P3"
+      ]
+     }
+    ]
+   },
+   "body": [
+    {
+     "segment": "NM1",
+     "usage": "R",
+     "max_use": 1,
+     "pos": "3250",
+     "values": [
+      {
+       "element": 1,
+       "in": [
+        "DN",
+        "P3"
+       ]
+      }
+     ]
+    },
+    {
+     "segment": "REF",
+     "usage": "R",
+     "max_use": 3,
+     "pos": "3550"
+    }
+   ]
+  },
+  "2330D": {
+   "name": "Other Payer Rendering Provider",
+   "trigger": {
+    "segment": "NM1",
+    "values": [
+     {
+      "element": 1,
+      "in": [
+       "82"
+      ]
+     }
+    ]
+   },
+   "body": [
+    {
+     "segment": "NM1",
+     "usage": "R",
+     "max_use": 1,
+     "pos": "3250",
+     "values": [
+      {
+       "element": 1,
+       "in": [
+        "82"
+       ]
+      }
+     ]
+    },
+    {
+     "segment": "REF",
+     "usage": "R",
+     "max_use": 3,
+     "pos": "3550"
+    }
+   ]
+  },
+  "2330E": {
+   "name": "Other Payer Service Facility Location",
+   "trigger": {
+    "segment": "NM1",
+    "values": [
+     {
+      "element": 1,
+      "in": [
+       "77"
+      ]
+     }
+    ]
+   },
+   "body": [
+    {
+     "segment": "NM1",
+     "usage": "R",
+     "max_use": 1,
+     "pos": "3250",
+     "values": [
+      {
+       "element": 1,
+       "in": [
+        "77"
+       ]
+      }
+     ]
+    },
+    {
+     "segment": "REF",
+     "usage": "R",
+     "max_use": 3,
+     "pos": "3550"
+    }
+   ]
+  },
+  "2330F": {
+   "name": "Other Payer Supervising Provider",
+   "trigger": {
+    "segment": "NM1",
+    "values": [
+     {
+      "element": 1,
+      "in": [
+       "DQ"
+      ]
+     }
+    ]
+   },
+   "body": [
+    {
+     "segment": "NM1",
+     "usage": "R",
+     "max_use": 1,
+     "pos": "3250",
+     "values": [
+      {
+       "element": 1,
+       "in": [
+        "DQ"
+       ]
+      }
+     ]
+    },
+    {
+     "segment": "REF",
+     "usage": "R",
+     "max_use": 3,
+     "pos": "3550"
+    }
+   ]
+  },
+  "2330G": {
+   "name": "Other Payer Billing Provider",
+   "trigger": {
+    "segment": "NM1",
+    "values": [
+     {
+      "element": 1,
+      "in": [
+       "85"
+      ]
+     }
+    ]
+   },
+   "body": [
+    {
+     "segment": "NM1",
+     "usage": "R",
+     "max_use": 1,
+     "pos": "3250",
+     "values": [
+      {
+       "element": 1,
+       "in": [
+        "85"
+       ]
+      }
+     ]
+    },
+    {
+     "segment": "REF",
+     "usage": "R",
+     "max_use": 2,
+     "pos": "3550"
+    }
+   ]
+  },
+  "2320": {
+   "name": "Other Subscriber Information",
+   "trigger": {
+    "segment": "SBR"
+   },
+   "body": [
+    {
+     "segment": "SBR",
+     "usage": "R",
+     "max_use": 1,
+     "pos": "2900"
+    },
+    {
+     "segment": "CAS",
+     "usage": "S",
+     "max_use": 5,
+     "pos": "2950"
+    },
+    {
+     "segment": "AMT",
+     "usage": "S",
+     "max_use": 1,
+     "pos": "3000",
+     "values": [
+      {
+       "element": 1,
+       "in": [
+        "D"
+       ]
+      }
+     ]
+    },
+    {
+     "segment": "AMT",
+     "usage": "S",
+     "max_use": 1,
+     "pos": "3000",
+     "values": [
+      {
+       "element": 1,
+       "in": [
+        "A8"
+       ]
+      }
+     ]
+    },
+    {
+     "segment": "AMT",
+     "usage": "S",
+     "max_use": 1,
+     "pos": "3000",
+     "values": [
+      {
+       "element": 1,
+       "in": [
+        "EAF"
+       ]
+      }
+     ]
+    },
+    {
+     "segment": "OI",
+     "usage": "R",
+     "max_use": 1,
+     "pos": "3100"
+    },
+    {
+     "segment": "MOA",
+     "usage": "S",
+     "max_use": 1,
+     "pos": "3200"
+    },
+    {
+     "loop": "2330A",
+     "usage": "R",
+     "repeat": 1
+    },
+    {
+     "loop": "2330B",
+     "usage": "R",
+     "repeat": 1
+    },
+    {
+     "loop": "2330C",
+     "usage": "S",
+     "repeat": 2
+    },
+    {
+     "loop": "2330D",
+     "usage": "S",
+     "repeat": 1
+    },
+    {
+     "loop": "2330E",
+     "usage": "S",
+     "repeat": 1
+    },
+    {
+     "loop": "2330F",
+     "usage": "S",
+     "repeat": 1
+    },
+    {
+     "loop": "2330G",
+     "usage": "S",
+     "repeat": 1
+    }
+   ]
+  },
+  "2410": {
+   "name": "Drug Identification",
+   "trigger": {
+    "segment": "LIN"
+   },
+   "body": [
+    {
+     "segment": "LIN",
+     "usage": "R",
+     "max_use": 1,
+     "pos": "4930"
+    },
+    {
+     "segment": "CTP",
+     "usage": "R",
+     "max_use": 1,
+     "pos": "4940"
+    },
+    {
+     "segment": "REF",
+     "usage": "S",
+     "max_use": 1,
+     "pos": "4950"
+    }
+   ]
+  },
+  "2420A": {
+   "name": "Rendering Provider Name",
+   "trigger": {
+    "segment": "NM1",
+    "values": [
+     {
+      "element": 1,
+      "in": [
+       "82"
+      ]
+     }
+    ]
+   },
+   "body": [
+    {
+     "segment": "NM1",
+     "usage": "R",
+     "max_use": 1,
+     "pos": "5000",
+     "values": [
+      {
+       "element": 1,
+       "in": [
+        "82"
+       ]
+      }
+     ]
+    },
+    {
+     "segment": "PRV",
+     "usage": "S",
+     "max_use": 1,
+     "pos": "5050"
+    },
+    {
+     "segment": "REF",
+     "usage": "S",
+     "max_use": 20,
+     "pos": "5250"
+    }
+   ]
+  },
+  "2420B": {
+   "name": "Purchased Service Provider Name",
+   "trigger": {
+    "segment": "NM1",
+    "values": [
+     {
+      "element": 1,
+      "in": [
+       "QB"
+      ]
+     }
+    ]
+   },
+   "body": [
+    {
+     "segment": "NM1",
+     "usage": "R",
+     "max_use": 1,
+     "pos": "5000",
+     "values": [
+      {
+       "element": 1,
+       "in": [
+        "QB"
+       ]
+      }
+     ]
+    },
+    {
+     "segment": "REF",
+     "usage": "S",
+     "max_use": 20,
+     "pos": "5250"
+    }
+   ]
+  },
+  "2420C": {
+   "name": "Service Facility Location Name",
+   "trigger": {
+    "segment": "NM1",
+    "values": [
+     {
+      "element": 1,
+      "in": [
+       "77"
+      ]
+     }
+    ]
+   },
+   "body": [
+    {
+     "segment": "NM1",
+     "usage": "R",
+     "max_use": 1,
+     "pos": "5000",
+     "values": [
+      {
+       "element": 1,
+       "in": [
+        "77"
+       ]
+      }
+     ]
+    },
+    {
+     "segment": "N3",
+     "usage": "R",
+     "max_use": 1,
+     "pos": "5140"
+    },
+    {
+     "segment": "N4",
+     "usage": "R",
+     "max_use": 1,
+     "pos": "5200"
+    },
+    {
+     "segment": "REF",
+     "usage": "S",
+     "max_use": 3,
+     "pos": "5250"
+    }
+   ]
+  },
+  "2420D": {
+   "name": "Supervising Provider Name",
+   "trigger": {
+    "segment": "NM1",
+    "values": [
+     {
+      "element": 1,
+      "in": [
+       "DQ"
+      ]
+     }
+    ]
+   },
+   "body": [
+    {
+     "segment": "NM1",
+     "usage": "R",
+     "max_use": 1,
+     "pos": "5000",
+     "values": [
+      {
+       "element": 1,
+       "in": [
+        "DQ"
+       ]
+      }
+     ]
+    },
+    {
+     "segment": "REF",
+     "usage": "S",
+     "max_use": 20,
+     "pos": "5250"
+    }
+   ]
+  },
+  "2420E": {
+   "name": "Ordering Provider Name",
+   "trigger": {
+    "segment": "NM1",
+    "values": [
+     {
+      "element": 1,
+      "in": [
+       "DK"
+      ]
+     }
+    ]
+   },
+   "body": [
+    {
+     "segment": "NM1",
+     "usage": "R",
+     "max_use": 1,
+     "pos": "5000",
+     "values": [
+      {
+       "element": 1,
+       "in": [
+        "DK"
+       ]
+      }
+     ]
+    },
+    {
+     "segment": "N3",
+     "usage": "S",
+     "max_use": 1,
+     "pos": "5140"
+    },
+    {
+     "segment": "N4",
+     "usage": "S",
+     "max_use": 1,
+     "pos": "5200"
+    },
+    {
+     "segment": "REF",
+     "usage": "S",
+     "max_use": 20,
+     "pos": "5250"
+    },
+    {
+     "segment": "PER",
+     "usage": "S",
+     "max_use": 1,
+     "pos": "5300"
+    }
+   ]
+  },
+  "2420F": {
+   "name": "Referring Provider Name",
+   "trigger": {
+    "segment": "NM1",
+    "values": [
+     {
+      "element": 1,
+      "in": [
+       "DN",
+       "P3"
+      ]
+     }
+    ]
+   },
+   "body": [
+    {
+     "segment": "NM1",
+     "usage": "R",
+     "max_use": 1,
+     "pos": "5000",
+     "values": [
+      {
+       "element": 1,
+       "in": [
+        "DN",
+        "P3"
+       ]
+      }
+     ]
+    },
+    {
+     "segment": "REF",
+     "usage": "S",
+     "max_use": 20,
+     "pos": "5250"
+    }
+   ]
+  },
+  "2420G": {
+   "name": "Ambulance Pick-up Location",
+   "trigger": {
+    "segment": "NM1",
+    "values": [
+     {
+      "element": 1,
+      "in": [
+       "PW"
+      ]
+     }
+    ]
+   },
+   "body": [
+    {
+     "segment": "NM1",
+     "usage": "R",
+     "max_use": 1,
+     "pos": "5000",
+     "values": [
+      {
+       "element": 1,
+       "in": [
+        "PW"
+       ]
+      }
+     ]
+    },
+    {
+     "segment": "N3",
+     "usage": "R",
+     "max_use": 1,
+     "pos": "5140"
+    },
+    {
+     "segment": "N4",
+     "usage": "R",
+     "max_use": 1,
+     "pos": "5200"
+    }
+   ]
+  },
+  "2420H": {
+   "name": "Ambulance Drop-off Location",
+   "trigger": {
+    "segment": "NM1",
+    "values": [
+     {
+      "element": 1,
+      "in": [
+       "45"
+      ]
+     }
+    ]
+   },
+   "body": [
+    {
+     "segment": "NM1",
+     "usage": "R",
+     "max_use": 1,
+     "pos": "5000",
+     "values": [
+      {
+       "element": 1,
+       "in": [
+        "45"
+       ]
+      }
+     ]
+    },
+    {
+     "segment": "N3",
+     "usage": "R",
+     "max_use": 1,
+     "pos": "5140"
+    },
+    {
+     "segment": "N4",
+     "usage": "R",
+     "max_use": 1,
+     "pos": "5200"
+    }
+   ]
+  },
+  "2430": {
+   "name": "Line Adjudication Information",
+   "trigger": {
+    "segment": "SVD"
+   },
+   "body": [
+    {
+     "segment": "SVD",
+     "usage": "R",
+     "max_use": 1,
+     "pos": "5400"
+    },
+    {
+     "segment": "CAS",
+     "usage": "S",
+     "max_use": 5,
+     "pos": "5450"
+    },
+    {
+     "segment": "DTP",
+     "usage": "R",
+     "max_use": 1,
+     "pos": "5500"
+    },
+    {
+     "segment": "AMT",
+     "usage": "S",
+     "max_use": 1,
+     "pos": "5505"
+    }
+   ]
+  },
+  "2440": {
+   "name": "Form Identification Code",
+   "trigger": {
+    "segment": "LQ",
+    "values": [
+     {
+      "element": 1,
+      "in": [
+       "AS",
+       "UT"
+      ]
+     }
+    ]
+   },
+   "body": [
+    {
+     "segment": "LQ",
+     "usage": "R",
+     "max_use": 1,
+     "pos": "5510",
+     "values": [
+      {
+       "element": 1,
+       "in": [
+        "AS",
+        "UT"
+       ]
+      }
+     ]
+    },
+    {
+     "segment": "FRM",
+     "usage": "R",
+     "max_use": 99,
+     "pos": "5520"
+    }
+   ]
+  },
+  "2400": {
+   "name": "Service Line Number",
+   "trigger": {
+    "segment": "LX"
+   },
+   "body": [
+    {
+     "segment": "LX",
+     "usage": "R",
+     "max_use": 1,
+     "pos": "3650"
+    },
+    {
+     "segment": "SV1",
+     "usage": "R",
+     "max_use": 1,
+     "pos": "3700"
+    },
+    {
+     "segment": "SV5",
+     "usage": "S",
+     "max_use": 1,
+     "pos": "4000"
+    },
+    {
+     "segment": "PWK",
+     "usage": "S",
+     "max_use": 11,
+     "pos": "4200"
+    },
+    {
+     "segment": "CR1",
+     "usage": "S",
+     "max_use": 1,
+     "pos": "4250"
+    },
+    {
+     "segment": "CR3",
+     "usage": "S",
+     "max_use": 1,
+     "pos": "4350"
+    },
+    {
+     "segment": "CRC",
+     "usage": "S",
+     "max_use": 3,
+     "pos": "4500",
+     "values": [
+      {
+       "element": 1,
+       "in": [
+        "07"
+       ]
+      }
+     ]
+    },
+    {
+     "segment": "CRC",
+     "usage": "S",
+     "max_use": 1,
+     "pos": "4500",
+     "values": [
+      {
+       "element": 1,
+       "in": [
+        "70"
+       ]
+      }
+     ]
+    },
+    {
+     "segment": "CRC",
+     "usage": "S",
+     "max_use": 1,
+     "pos": "4500",
+     "values": [
+      {
+       "element": 1,
+       "in": [
+        "09"
+       ]
+      }
+     ]
+    },
+    {
+     "segment": "DTP",
+     "usage": "R",
+     "max_use": 1,
+     "pos": "4550",
+     "values": [
+      {
+       "element": 1,
+       "in": [
+        "472"
+       ]
+      }
+     ]
+    },
+    {
+     "segment": "DTP",
+     "usage": "S",
+     "max_use": 1,
+     "pos": "4550",
+     "values": [
+      {
+       "element": 1,
+       "in": [
+        "471"
+       ]
+      }
+     ]
+    },
+    {
+     "segment": "DTP",
+     "usage": "S",
+     "max_use": 1,
+     "pos": "4550",
+     "values": [
+      {
+       "element": 1,
+       "in": [
+        "607"
+       ]
+      }
+     ]
+    },
+    {
+     "segment": "DTP",
+     "usage": "S",
+     "max_use": 1,
+     "pos": "4550",
+     "values": [
+      {
+       "element": 1,
+       "in": [
+        "463"
+       ]
+      }
+     ]
+    },
+    {
+     "segment": "DTP",
+     "usage": "S",
+     "max_use": 1,
+     "pos": "4550",
+     "values": [
+      {
+       "element": 1,
+       "in": [
+        "461"
+       ]
+      }
+     ]
+    },
+    {
+     "segment": "DTP",
+     "usage": "S",
+     "max_use": 1,
+     "pos": "4550",
+     "values": [
+      {
+       "element": 1,
+       "in": [
+        "304"
+       ]
+      }
+     ]
+    },
+    {
+     "segment": "DTP",
+     "usage": "S",
+     "max_use": 2,
+     "pos": "4550",
+     "values": [
+      {
+       "element": 1,
+       "in": [
+        "738",
+        "739"
+       ]
+      }
+     ]
+    },
+    {
+     "segment": "DTP",
+     "usage": "S",
+     "max_use": 1,
+     "pos": "4550",
+     "values": [
+      {
+       "element": 1,
+       "in": [
+        "011"
+       ]
+      }
+     ]
+    },
+    {
+     "segment": "DTP",
+     "usage": "S",
+     "max_use": 1,
+     "pos": "4550",
+     "values": [
+      {
+       "element": 1,
+       "in": [
+        "455"
+       ]
+      }
+     ]
+    },
+    {
+     "segment": "DTP",
+     "usage": "S",
+     "max_use": 1,
+     "pos": "4550",
+     "values": [
+      {
+       "element": 1,
+       "in": [
+        "454"
+       ]
+      }
+     ]
+    },
+    {
+     "segment": "QTY",
+     "usage": "S",
+     "max_use": 1,
+     "pos": "4600",
+     "values": [
+      {
+       "element": 1,
+       "in": [
+        "PT"
+       ]
+      }
+     ]
+    },
+    {
+     "segment": "QTY",
+     "usage": "S",
+     "max_use": 1,
+     "pos": "4600",
+     "values": [
+      {
+       "element": 1,
+       "in": [
+        "FL"
+       ]
+      }
+     ]
+    },
+    {
+     "segment": "MEA",
+     "usage": "S",
+     "max_use": 5,
+     "pos": "4620"
+    },
+    {
+     "segment": "CN1",
+     "usage": "S",
+     "max_use": 1,
+     "pos": "4650"
+    },
+    {
+     "segment": "REF",
+     "usage": "S",
+     "max_use": 1,
+     "pos": "4700",
+     "values": [
+      {
+       "element": 1,
+       "in": [
+        "9B"
+       ]
+      }
+     ]
+    },
+    {
+     "segment": "REF",
+     "usage": "S",
+     "max_use": 1,
+     "pos": "4700",
+     "values": [
+      {
+       "element": 1,
+       "in": [
+        "9D"
+       ]
+      }
+     ]
+    },
+    {
+     "segment": "REF",
+     "usage": "S",
+     "max_use": 5,
+     "pos": "4700",
+     "values": [
+      {
+       "element": 1,
+       "in": [
+        "G1"
+       ]
+      }
+     ]
+    },
+    {
+     "segment": "REF",
+     "usage": "S",
+     "max_use": 1,
+     "pos": "4700",
+     "values": [
+      {
+       "element": 1,
+       "in": [
+        "6R"
+       ]
+      }
+     ]
+    },
+    {
+     "segment": "REF",
+     "usage": "S",
+     "max_use": 1,
+     "pos": "4700",
+     "values": [
+      {
+       "element": 1,
+       "in": [
+        "EW"
+       ]
+      }
+     ]
+    },
+    {
+     "segment": "REF",
+     "usage": "S",
+     "max_use": 1,
+     "pos": "4700",
+     "values": [
+      {
+       "element": 1,
+       "in": [
+        "X4"
+       ]
+      }
+     ]
+    },
+    {
+     "segment": "REF",
+     "usage": "S",
+     "max_use": 1,
+     "pos": "4700",
+     "values": [
+      {
+       "element": 1,
+       "in": [
+        "F4"
+       ]
+      }
+     ]
+    },
+    {
+     "segment": "REF",
+     "usage": "S",
+     "max_use": 1,
+     "pos": "4700",
+     "values": [
+      {
+       "element": 1,
+       "in": [
+        "BT"
+       ]
+      }
+     ]
+    },
+    {
+     "segment": "REF",
+     "usage": "S",
+     "max_use": 5,
+     "pos": "4700",
+     "values": [
+      {
+       "element": 1,
+       "in": [
+        "9F"
+       ]
+      }
+     ]
+    },
+    {
+     "segment": "AMT",
+     "usage": "S",
+     "max_use": 1,
+     "pos": "4750",
+     "values": [
+      {
+       "element": 1,
+       "in": [
+        "T"
+       ]
+      }
+     ]
+    },
+    {
+     "segment": "AMT",
+     "usage": "S",
+     "max_use": 1,
+     "pos": "4750",
+     "values": [
+      {
+       "element": 1,
+       "in": [
+        "F4"
+       ]
+      }
+     ]
+    },
+    {
+     "segment": "K3",
+     "usage": "S",
+     "max_use": 10,
+     "pos": "4800"
+    },
+    {
+     "segment": "NTE",
+     "usage": "S",
+     "max_use": 1,
+     "pos": "4850",
+     "values": [
+      {
+       "element": 1,
+       "in": [
+        "ADD",
+        "DCP"
+       ]
+      }
+     ]
+    },
+    {
+     "segment": "NTE",
+     "usage": "S",
+     "max_use": 1,
+     "pos": "4850",
+     "values": [
+      {
+       "element": 1,
+       "in": [
+        "TPO"
+       ]
+      }
+     ]
+    },
+    {
+     "segment": "PS1",
+     "usage": "S",
+     "max_use": 1,
+     "pos": "4880"
+    },
+    {
+     "segment": "HCP",
+     "usage": "S",
+     "max_use": 1,
+     "pos": "4920"
+    },
+    {
+     "loop": "2410",
+     "usage": "S",
+     "repeat": 1
+    },
+    {
+     "loop": "2420A",
+     "usage": "S",
+     "repeat": 1
+    },
+    {
+     "loop": "2420B",
+     "usage": "S",
+     "repeat": 1
+    },
+    {
+     "loop": "2420C",
+     "usage": "S",
+     "repeat": 1
+    },
+    {
+     "loop": "2420D",
+     "usage": "S",
+     "repeat": 1
+    },
+    {
+     "loop": "2420E",
+     "usage": "S",
+     "repeat": 1
+    },
+    {
+     "loop": "2420F",
+     "usage": "S",
+     "repeat": 2
+    },
+    {
+     "loop": "2420G",
+     "usage": "S",
+     "repeat": 1
+    },
+    {
+     "loop": "2420H",
+     "usage": "S",
+     "repeat": 1
+    },
+    {
+     "loop": "2430",
+     "usage": "S",
+     "repeat": 15
+    },
+    {
+     "loop": "2440",
+     "usage": "S",
+     "repeat": null
+    }
+   ]
+  },
+  "2300": {
+   "name": "Claim Information",
+   "trigger": {
+    "segment": "CLM"
+   },
+   "body": [
+    {
+     "segment": "CLM",
+     "usage": "R",
+     "max_use": 1,
+     "pos": "1300"
+    },
+    {
+     "segment": "DTP",
+     "usage": "S",
+     "max_use": 1,
+     "pos": "1350",
+     "values": [
+      {
+       "element": 1,
+       "in": [
+        "431"
+       ]
+      }
+     ]
+    },
+    {
+     "segment": "DTP",
+     "usage": "S",
+     "max_use": 1,
+     "pos": "1350",
+     "values": [
+      {
+       "element": 1,
+       "in": [
+        "454"
+       ]
+      }
+     ]
+    },
+    {
+     "segment": "DTP",
+     "usage": "S",
+     "max_use": 1,
+     "pos": "1350",
+     "values": [
+      {
+       "element": 1,
+       "in": [
+        "304"
+       ]
+      }
+     ]
+    },
+    {
+     "segment": "DTP",
+     "usage": "S",
+     "max_use": 1,
+     "pos": "1350",
+     "values": [
+      {
+       "element": 1,
+       "in": [
+        "453"
+       ]
+      }
+     ]
+    },
+    {
+     "segment": "DTP",
+     "usage": "S",
+     "max_use": 1,
+     "pos": "1350",
+     "values": [
+      {
+       "element": 1,
+       "in": [
+        "439"
+       ]
+      }
+     ]
+    },
+    {
+     "segment": "DTP",
+     "usage": "S",
+     "max_use": 1,
+     "pos": "1350",
+     "values": [
+      {
+       "element": 1,
+       "in": [
+        "484"
+       ]
+      }
+     ]
+    },
+    {
+     "segment": "DTP",
+     "usage": "S",
+     "max_use": 1,
+     "pos": "1350",
+     "values": [
+      {
+       "element": 1,
+       "in": [
+        "455"
+       ]
+      }
+     ]
+    },
+    {
+     "segment": "DTP",
+     "usage": "S",
+     "max_use": 1,
+     "pos": "1350",
+     "values": [
+      {
+       "element": 1,
+       "in": [
+        "471"
+       ]
+      }
+     ]
+    },
+    {
+     "segment": "DTP",
+     "usage": "S",
+     "max_use": 1,
+     "pos": "1350",
+     "values": [
+      {
+       "element": 1,
+       "in": [
+        "314",
+        "360",
+        "361"
+       ]
+      }
+     ]
+    },
+    {
+     "segment": "DTP",
+     "usage": "S",
+     "max_use": 1,
+     "pos": "1350",
+     "values": [
+      {
+       "element": 1,
+       "in": [
+        "297"
+       ]
+      }
+     ]
+    },
+    {
+     "segment": "DTP",
+     "usage": "S",
+     "max_use": 1,
+     "pos": "1350",
+     "values": [
+      {
+       "element": 1,
+       "in": [
+        "296"
+       ]
+      }
+     ]
+    },
+    {
+     "segment": "DTP",
+     "usage": "S",
+     "max_use": 1,
+     "pos": "1350",
+     "values": [
+      {
+       "element": 1,
+       "in": [
+        "435"
+       ]
+      }
+     ]
+    },
+    {
+     "segment": "DTP",
+     "usage": "S",
+     "max_use": 1,
+     "pos": "1350",
+     "values": [
+      {
+       "element": 1,
+       "in": [
+        "096"
+       ]
+      }
+     ]
+    },
+    {
+     "segment": "DTP",
+     "usage": "S",
+     "max_use": 2,
+     "pos": "1350",
+     "values": [
+      {
+       "element": 1,
+       "in": [
+        "090",
+        "091"
+       ]
+      }
+     ]
+    },
+    {
+     "segment": "DTP",
+     "usage": "S",
+     "max_use": 1,
+     "pos": "1350",
+     "values": [
+      {
+       "element": 1,
+       "in": [
+        "444"
+       ]
+      }
+     ]
+    },
+    {
+     "segment": "DTP",
+     "usage": "S",
+     "max_use": 1,
+     "pos": "1350",
+     "values": [
+      {
+       "element": 1,
+       "in": [
+        "050"
+       ]
+      }
+     ]
+    },
+    {
+     "segment": "PWK",
+     "usage": "S",
+     "max_use": 10,
+     "pos": "1550"
+    },
+    {
+     "segment": "CN1",
+     "usage": "S",
+     "max_use": 1,
+     "pos": "1600"
+    },
+    {
+     "segment": "AMT",
+     "usage": "S",
+     "max_use": 1,
+     "pos": "1750"
+    },
+    {
+     "segment": "REF",
+     "usage": "S",
+     "max_use": 1,
+     "pos": "1800",
+     "values": [
+      {
+       "element": 1,
+       "in": [
+        "4N"
+       ]
+      }
+     ]
+    },
+    {
+     "segment": "REF",
+     "usage": "S",
+     "max_use": 1,
+     "pos": "1800",
+     "values": [
+      {
+       "element": 1,
+       "in": [
+        "F5"
+       ]
+      }
+     ]
+    },
+    {
+     "segment": "REF",
+     "usage": "S",
+     "max_use": 1,
+     "pos": "1800",
+     "values": [
+      {
+       "element": 1,
+       "in": [
+        "EW"
+       ]
+      }
+     ]
+    },
+    {
+     "segment": "REF",
+     "usage": "S",
+     "max_use": 1,
+     "pos": "1800",
+     "values": [
+      {
+       "element": 1,
+       "in": [
+        "9F"
+       ]
+      }
+     ]
+    },
+    {
+     "segment": "REF",
+     "usage": "S",
+     "max_use": 1,
+     "pos": "1800",
+     "values": [
+      {
+       "element": 1,
+       "in": [
+        "G1"
+       ]
+      }
+     ]
+    },
+    {
+     "segment": "REF",
+     "usage": "S",
+     "max_use": 1,
+     "pos": "1800",
+     "values": [
+      {
+       "element": 1,
+       "in": [
+        "F8"
+       ]
+      }
+     ]
+    },
+    {
+     "segment": "REF",
+     "usage": "S",
+     "max_use": 1,
+     "pos": "1800",
+     "values": [
+      {
+       "element": 1,
+       "in": [
+        "X4"
+       ]
+      }
+     ]
+    },
+    {
+     "segment": "REF",
+     "usage": "S",
+     "max_use": 1,
+     "pos": "1800",
+     "values": [
+      {
+       "element": 1,
+       "in": [
+        "9A"
+       ]
+      }
+     ]
+    },
+    {
+     "segment": "REF",
+     "usage": "S",
+     "max_use": 1,
+     "pos": "1800",
+     "values": [
+      {
+       "element": 1,
+       "in": [
+        "9C"
+       ]
+      }
+     ]
+    },
+    {
+     "segment": "REF",
+     "usage": "S",
+     "max_use": 1,
+     "pos": "1800",
+     "values": [
+      {
+       "element": 1,
+       "in": [
+        "LX"
+       ]
+      }
+     ]
+    },
+    {
+     "segment": "REF",
+     "usage": "S",
+     "max_use": 1,
+     "pos": "1800",
+     "values": [
+      {
+       "element": 1,
+       "in": [
+        "D9"
+       ]
+      }
+     ]
+    },
+    {
+     "segment": "REF",
+     "usage": "S",
+     "max_use": 1,
+     "pos": "1800",
+     "values": [
+      {
+       "element": 1,
+       "in": [
+        "EA"
+       ]
+      }
+     ]
+    },
+    {
+     "segment": "REF",
+     "usage": "S",
+     "max_use": 1,
+     "pos": "1800",
+     "values": [
+      {
+       "element": 1,
+       "in": [
+        "P4"
+       ]
+      }
+     ]
+    },
+    {
+     "segment": "REF",
+     "usage": "S",
+     "max_use": 1,
+     "pos": "1800",
+     "values": [
+      {
+       "element": 1,
+       "in": [
+        "1J"
+       ]
+      }
+     ]
+    },
+    {
+     "segment": "K3",
+     "usage": "S",
+     "max_use": 10,
+     "pos": "1850"
+    },
+    {
+     "segment": "NTE",
+     "usage": "S",
+     "max_use": 1,
+     "pos": "1900"
+    },
+    {
+     "segment": "CR1",
+     "usage": "S",
+     "max_use": 1,
+     "pos": "1950"
+    },
+    {
+     "segment": "CR2",
+     "usage": "S",
+     "max_use": 1,
+     "pos": "2000"
+    },
+    {
+     "segment": "CRC",
+     "usage": "S",
+     "max_use": 3,
+     "pos": "2200",
+     "values": [
+      {
+       "element": 1,
+       "in": [
+        "07"
+       ]
+      }
+     ]
+    },
+    {
+     "segment": "CRC",
+     "usage": "S",
+     "max_use": 3,
+     "pos": "2200",
+     "values": [
+      {
+       "element": 1,
+       "in": [
+        "E1",
+        "E2",
+        "E3"
+       ]
+      }
+     ]
+    },
+    {
+     "segment": "CRC",
+     "usage": "S",
+     "max_use": 1,
+     "pos": "2200",
+     "values": [
+      {
+       "element": 1,
+       "in": [
+        "75"
+       ]
+      }
+     ]
+    },
+    {
+     "segment": "CRC",
+     "usage": "S",
+     "max_use": 1,
+     "pos": "2200",
+     "values": [
+      {
+       "element": 1,
+       "in": [
+        "ZZ"
+       ]
+      }
+     ]
+    },
+    {
+     "segment": "HI",
+     "usage": "R",
+     "max_use": 4,
+     "pos": "2310"
+    },
+    {
+     "segment": "HCP",
+     "usage": "S",
+     "max_use": 1,
+     "pos": "2410"
+    },
+    {
+     "loop": "2310A",
+     "usage": "S",
+     "repeat": 2
+    },
+    {
+     "loop": "2310B",
+     "usage": "S",
+     "repeat": 1
+    },
+    {
+     "loop": "2310C",
+     "usage": "S",
+     "repeat": 1
+    },
+    {
+     "loop": "2310D",
+     "usage": "S",
+     "repeat": 1
+    },
+    {
+     "loop": "2310E",
+     "usage": "S",
+     "repeat": 1
+    },
+    {
+     "loop": "2310F",
+     "usage": "S",
+     "repeat": 1
+    },
+    {
+     "loop": "2320",
+     "usage": "S",
+     "repeat": 10
+    },
+    {
+     "loop": "2400",
+     "usage": "R",
+     "repeat": 50
+    }
+   ]
+  },
+  "2010CA": {
+   "name": "Patient Name",
+   "trigger": {
+    "segment": "NM1",
+    "values": [
+     {
+      "element": 1,
+      "in": [
+       "QC"
+      ]
+     }
+    ]
+   },
+   "body": [
+    {
+     "segment": "NM1",
+     "usage": "R",
+     "max_use": 1,
+     "pos": "0150",
+     "values": [
+      {
+       "element": 1,
+       "in": [
+        "QC"
+       ]
+      }
+     ]
+    },
+    {
+     "segment": "N3",
+     "usage": "R",
+     "max_use": 1,
+     "pos": "0250"
+    },
+    {
+     "segment": "N4",
+     "usage": "R",
+     "max_use": 1,
+     "pos": "0300"
+    },
+    {
+     "segment": "DMG",
+     "usage": "R",
+     "max_use": 1,
+     "pos": "0320"
+    },
+    {
+     "segment": "REF",
+     "usage": "S",
+     "max_use": 1,
+     "pos": "0350",
+     "values": [
+      {
+       "element": 1,
+       "in": [
+        "Y4"
+       ]
+      }
+     ]
+    },
+    {
+     "segment": "REF",
+     "usage": "S",
+     "max_use": 1,
+     "pos": "0350",
+     "values": [
+      {
+       "element": 1,
+       "in": [
+        "1W",
+        "SY"
+       ]
+      }
+     ]
+    },
+    {
+     "segment": "PER",
+     "usage": "S",
+     "max_use": 1,
+     "pos": "0400"
+    }
+   ]
+  },
+  "2000C": {
+   "name": "Patient Hierarchical Level",
+   "trigger": {
+    "segment": "HL",
+    "values": [
+     {
+      "element": 3,
+      "in": [
+       "23"
+      ]
+     }
+    ]
+   },
+   "body": [
+    {
+     "segment": "HL",
+     "usage": "R",
+     "max_use": 1,
+     "pos": "0010",
+     "values": [
+      {
+       "element": 3,
+       "in": [
+        "23"
+       ]
+      }
+     ]
+    },
+    {
+     "segment": "PAT",
+     "usage": "R",
+     "max_use": 1,
+     "pos": "0070"
+    },
+    {
+     "loop": "2010CA",
+     "usage": "R",
+     "repeat": 1
+    },
+    {
+     "loop": "2300",
+     "usage": "R",
+     "repeat": 100
+    }
+   ]
+  },
+  "2000B": {
+   "name": "Subscriber Hierarchical Level",
+   "trigger": {
+    "segment": "HL",
+    "values": [
+     {
+      "element": 3,
+      "in": [
+       "22"
+      ]
+     }
+    ]
+   },
+   "body": [
+    {
+     "segment": "HL",
+     "usage": "R",
+     "max_use": 1,
+     "pos": "0010",
+     "values": [
+      {
+       "element": 3,
+       "in": [
+        "22"
+       ]
+      }
+     ]
+    },
+    {
+     "segment": "SBR",
+     "usage": "R",
+     "max_use": 1,
+     "pos": "0050"
+    },
+    {
+     "segment": "PAT",
+     "usage": "S",
+     "max_use": 1,
+     "pos": "0070"
+    },
+    {
+     "loop": "2010BA",
+     "usage": "R",
+     "repeat": 1
+    },
+    {
+     "loop": "2010BB",
+     "usage": "R",
+     "repeat": 1
+    },
+    {
+     "loop": "2300",
+     "usage": "S",
+     "repeat": 100
+    },
+    {
+     "loop": "2000C",
+     "usage": "S",
+     "repeat": null
+    }
+   ]
+  },
+  "2000A": {
+   "name": "Billing Provider Hierarchical Level",
+   "trigger": {
+    "segment": "HL",
+    "values": [
+     {
+      "element": 3,
+      "in": [
+       "20"
+      ]
+     }
+    ]
+   },
+   "body": [
+    {
+     "segment": "HL",
+     "usage": "R",
+     "max_use": 1,
+     "pos": "0010",
+     "values": [
+      {
+       "element": 3,
+       "in": [
+        "20"
+       ]
+      }
+     ]
+    },
+    {
+     "segment": "PRV",
+     "usage": "S",
+     "max_use": 1,
+     "pos": "0030"
+    },
+    {
+     "segment": "CUR",
+     "usage": "S",
+     "max_use": 1,
+     "pos": "0100"
+    },
+    {
+     "loop": "2010AA",
+     "usage": "R",
+     "repeat": 1
+    },
+    {
+     "loop": "2010AB",
+     "usage": "S",
+     "repeat": 1
+    },
+    {
+     "loop": "2010AC",
+     "usage": "S",
+     "repeat": 1
+    },
+    {
+     "loop": "2000B",
+     "usage": "R",
+     "repeat": null
+    }
+   ]
+  }
+ },
+ "hierarchy": {
+  "levels": {
+   "20": {
+    "loop": "2000A",
+    "parents": []
+   },
+   "22": {
+    "loop": "2000B",
+    "parents": [
+     "20"
+    ]
+   },
+   "23": {
+    "loop": "2000C",
+    "parents": [
+     "22"
+    ]
+   }
+  }
+ },
+ "transaction": {
+  "body": [
+   {
+    "segment": "ST",
+    "usage": "R",
+    "max_use": 1,
+    "pos": "0050",
+    "values": [
+     {
+      "element": 1,
+      "in": [
+       "837"
+      ]
+     }
+    ]
+   },
+   {
+    "segment": "BHT",
+    "usage": "R",
+    "max_use": 1,
+    "pos": "0100"
+   },
+   {
+    "loop": "1000A",
+    "usage": "R",
+    "repeat": 1
+   },
+   {
+    "loop": "1000B",
+    "usage": "R",
+    "repeat": 1
+   },
+   {
+    "loop": "2000A",
+    "usage": "R",
+    "repeat": null
+   },
+   {
+    "segment": "SE",
+    "usage": "R",
+    "max_use": 1,
+    "pos": "5550"
+   }
+  ]
+ }
+}

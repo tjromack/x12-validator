@@ -45,6 +45,21 @@ REGISTRY: dict[str, tuple[Severity, str]] = {
         E, "Segment {actual} is outside any ST..SE transaction set."),
     "env.content_after_iea": (
         E, "Content after IEA; one interchange per input is supported."),
+    "env.unsupported_transaction": (
+        E, "No dictionary for transaction set {actual} (ST01:ST03); only envelope "
+           "checks were applied to it."),
+    # --- segment shape (base standard, placement-independent) ---
+    "seg.unknown_id": (E, "Segment {actual!r} is not recognized in {detail}."),
+    "ele.too_many_elements": (
+        E, "Segment has {actual} elements; at most {expected} are defined."),
+    "ele.missing_mandatory": (E, "Mandatory element is {actual}."),
+    "ele.unexpected_component": (
+        E, "Component separator {actual!r} in an element that is not a composite."),
+    "ele.unexpected_repetition": (
+        E, "Repetition separator {actual!r} in an element that does not repeat."),
+    "ele.trailing_separator": (
+        W, "Segment ends with empty trailing element(s); trailing separators should be "
+           "omitted."),
 }
 
 

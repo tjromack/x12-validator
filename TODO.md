@@ -22,11 +22,15 @@ follow-up. Nothing is "done" until it ships with the fixture(s) that prove it. T
 - [x] Count reconciliation: `SE01` segment count equals actual; `GE01`, `IEA01` group/set counts.
 
 ## Phase 3 — Segment & element rules
-- [ ] Segment dictionary per transaction (837P, 835): recognized IDs, required segments, element
+- [x] 837P dictionary generated from pinned public sources (`tools/`), integrity-checked at load.
+- [ ] 835 dictionary.
+- [~] Segment dictionary per transaction (837P, 835): recognized IDs, required segments, element
       count bounds, and **structural** qualifier checks (value is a known qualifier code — not
       semantic validity).
-- [ ] Positioned findings for: unknown segment, missing required segment, element-count violation,
-      bad qualifier.
+- [x] Positioned findings for: unknown segment, element-count violation, missing mandatory
+      element, misplaced component/repetition separator, trailing separator (W).
+- [ ] Missing required segment and bad qualifier → moved to Phase 4 (need loop placement; see
+      DECISIONS.md 2026-12-12).
 
 ## Phase 4 — Loop structure
 - [ ] 837P loop/hierarchy ordering, including `HL` hierarchical levels and parent links.

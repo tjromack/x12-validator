@@ -13,6 +13,7 @@ from . import __version__
 from .model import Severity
 from .report import to_human, to_json
 from .core import validate
+from .dictionaries import load_default
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -31,17 +32,20 @@ def main(argv: list[str] | None = None) -> int:
         print(f"x12validator: cannot read {args.file}: {exc.strerror}", file=sys.stderr)
         return 2
 
-    report = validate(data)
+    report = validate(data, load_default())
     findings = report.findings
 
     if args.json:
         print(to_json(findings, file=args.file, segment_count=report.segment_count,
                       transactions=list(report.transactions), dictionary=report.dictionary,
                       ok=report.ok))
-    elif findings:
-        print(to_human(findings, data.decode("latin-1")))
     else:
-        print(f"{args.file}: {report.segment_count} segments, no findings.")
+        if report.dictionary:
+            print(f"dictionary: {report.dictionary}")
+        if findings:
+            print(to_human(findings, data.decode("latin-1")))
+        else:
+            print(f"{args.file}: {report.segment_count} segments, no findings.")
 
     failing = [f for f in findings
                if f.severity == Severity.ERROR or (args.strict and f.severity == Severity.WARNING)]

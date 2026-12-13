@@ -17,10 +17,30 @@ ENVELOPE_IDS = frozenset({"ISA", "IEA", "GS", "GE", "ST", "SE"})
 
 
 @dataclass(frozen=True, slots=True)
+class TransactionSpan:
+    """One ST-opened transaction set: segments start..end inclusive (1-based)."""
+    start: int                 # index of ST
+    end: int                   # index of SE, or of the last segment before the set was cut off
+    closed: bool               # True when ended by its own SE
+    st01: str | None
+    st02: str | None
+    st03: str | None
+    gs08: str | None           # version of the enclosing group, None if outside a group
+
+    @property
+    def label(self) -> str:
+        return f"{self.st01 or ''}:{self.st03 or ''}"
+
+
+@dataclass(frozen=True, slots=True)
 class EnvelopeResult:
     findings: tuple[Finding, ...]
     contexts: tuple[SegmentContext, ...]   # contexts[i] belongs to segment index i+1
-    transactions: tuple[str, ...]
+    spans: tuple[TransactionSpan, ...]
+
+    @property
+    def transactions(self) -> tuple[str, ...]:
+        return tuple(s.label for s in self.spans)
 
 
 def _value(seg: Segment, n: int) -> str | None:
@@ -42,6 +62,7 @@ class _Group:
 @dataclass
 class _Set:
     st: Segment
+    gs08: str | None
     count: int = 0  # segments seen so far, ST included
 
 
@@ -53,12 +74,19 @@ class _State:
     groups: int = 0
     closed: bool = False        # IEA seen
     after_iea_reported: bool = False
+    spans: list[TransactionSpan] = field(default_factory=list)
+
+    def end_set(self, end: int, closed: bool) -> None:
+        t = self.tset
+        assert t is not None
+        self.spans.append(TransactionSpan(t.st.index, end, closed, _value(t.st, 1),
+                                          _value(t.st, 2), _value(t.st, 3), t.gs08))
+        self.tset = None
 
 
 def check_envelope(segments: tuple[Segment, ...]) -> EnvelopeResult:
     st = _State()
     contexts: list[SegmentContext] = []
-    transactions: list[str] = []
     isa = segments[0]  # tokenizer guarantees segment 1 is ISA when segments exist
     _check_isa_widths(isa, st.findings)
 
@@ -78,8 +106,7 @@ def check_envelope(segments: tuple[Segment, ...]) -> EnvelopeResult:
                                            actual="ST", detail="ST outside a GS..GE group"))
             else:
                 st.group.sets += 1
-            st.tset = _Set(seg)
-            transactions.append(f"{_value(seg, 1) or ''}:{_value(seg, 3) or ''}")
+            st.tset = _Set(seg, _value(st.group.gs, 8) if st.group else None)
         elif sid == "SE":
             if st.tset is None:
                 st.findings.append(finding("env.unexpected_envelope_segment", seg,
@@ -122,7 +149,7 @@ def check_envelope(segments: tuple[Segment, ...]) -> EnvelopeResult:
     last = segments[-1]
     if st.tset is not None:
         st.findings.append(_missing("env.missing_se", last, Anchor.AFTER, st.tset.st))
-        st.tset = None
+        st.end_set(last.index, closed=False)
     if st.group is not None:
         st.findings.append(_missing("env.missing_ge", last, Anchor.AFTER, st.group.gs))
         st.group = None
@@ -130,7 +157,7 @@ def check_envelope(segments: tuple[Segment, ...]) -> EnvelopeResult:
         st.findings.append(finding("env.missing_iea", last, Anchor.AFTER, expected="IEA"))
 
     isa_ctx = SegmentContext()
-    return EnvelopeResult(tuple(st.findings), (isa_ctx, *contexts), tuple(transactions))
+    return EnvelopeResult(tuple(st.findings), (isa_ctx, *contexts), tuple(st.spans))
 
 
 def _ctx(st: _State) -> SegmentContext:
@@ -156,7 +183,7 @@ def _missing(code: str, anchor_seg: Segment, anchor: Anchor, header: Segment) ->
 def _close_set_missing(st: _State, at: Segment) -> None:
     if st.tset is not None:
         st.findings.append(_missing("env.missing_se", at, Anchor.BEFORE, st.tset.st))
-        st.tset = None
+        st.end_set(at.index - 1, closed=False)
 
 
 def _close_group_missing(st: _State, at: Segment) -> None:
@@ -170,7 +197,7 @@ def _close_set(st: _State, se: Segment) -> None:
     assert tset is not None
     _check_count(se, 1, tset.count, "env.se_count_mismatch", st.findings)
     _check_control(se, 2, _value(tset.st, 2), "env.st_se_control_mismatch", st.findings)
-    st.tset = None
+    st.end_set(se.index, closed=True)
 
 
 def _close_group(st: _State, ge: Segment) -> None:

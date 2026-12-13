@@ -241,7 +241,7 @@ def test_position_contract_violation_is_a_hard_error(monkeypatch, index, seg_id)
         real = check_envelope(segments)
         bad = Finding(code="env.missing_iea", severity=Severity.ERROR,
                       segment_index=index, segment_id=seg_id, anchor=Anchor.AT)
-        return EnvelopeResult((bad,), real.contexts, real.transactions)
+        return EnvelopeResult((bad,), real.contexts, real.spans)
 
     monkeypatch.setattr(v, "check_envelope", bogus)
     with pytest.raises(v.PositionContractError):

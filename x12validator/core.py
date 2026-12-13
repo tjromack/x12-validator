@@ -8,8 +8,10 @@ from __future__ import annotations
 
 from dataclasses import replace
 
+from .dictionary import DictionarySet
 from .envelope import check_envelope
 from .model import Finding, Report, Segment, SegmentContext, Severity
+from .segments import check_segments
 from .tokenizer import tokenize
 
 
@@ -17,16 +19,23 @@ class PositionContractError(AssertionError):
     """A pass produced a finding that violates the position contract (a bug)."""
 
 
-def validate(data: bytes | str, dictionaries: object | None = None) -> Report:
-    # `dictionaries` is reserved for Phase 3/4 (segment/loop rules); unused for now.
+def validate(data: bytes | str, dictionaries: DictionarySet | None = None) -> Report:
+    """Validate one interchange. With dictionaries=None only tokenizer and envelope
+    checks run (library use); the CLI passes the packaged default set."""
     tok = tokenize(data)
     findings: list[Finding] = list(tok.findings)
     transactions: tuple[str, ...] = ()
+    used_labels: list[str] = []
 
     if tok.delimiters is not None:
         env = check_envelope(tok.segments)
         transactions = env.transactions
         findings.extend(env.findings)
+        if dictionaries is not None:
+            seg_findings, used = check_segments(tok.segments, env.spans, dictionaries,
+                                                tok.delimiters)
+            findings.extend(seg_findings)
+            used_labels = [d.label for d in used]
         _check_positions(findings, tok.segments)  # before the join, which indexes by position
         findings = [_with_context(f, env.contexts) for f in findings]
 
@@ -35,7 +44,7 @@ def validate(data: bytes | str, dictionaries: object | None = None) -> Report:
         findings=tuple(findings),
         segment_count=len(tok.segments),
         transactions=transactions,
-        dictionary=None,
+        dictionary=", ".join(used_labels) or None,
         ok=not any(f.severity == Severity.ERROR for f in findings),
     )
 

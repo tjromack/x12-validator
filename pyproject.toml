@@ -22,6 +22,11 @@ version = { attr = "x12validator.__version__" }
 [tool.setuptools.packages.find]
 include = ["x12validator*"]
 
+[tool.setuptools.package-data]
+x12validator = ["dictionaries/*.json"]
+
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 pythonpath = ["."]
+addopts = "-m 'not release'"
+markers = ["release: release gate checks; run with  pytest -m release"]
