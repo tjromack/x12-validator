@@ -5,15 +5,15 @@ follow-up. Nothing is "done" until it ships with the fixture(s) that prove it. T
 §01 gate at **14+**, then the case study.
 
 ## Phase 0 — Repo spine
-- [ ] Python package `x12validator/` with `__main__.py`; `pyproject.toml` (stdlib-only core).
-- [ ] `pytest` wired; empty `samples/` and `tests/fixtures/` trees with a README each.
-- [ ] Decide the web-view question (defer to v1.1 unless trivial) — record in `DECISIONS.md`.
+- [x] Python package `x12validator/` with `__main__.py`; `pyproject.toml` (stdlib-only core).
+- [x] `pytest` wired; empty `samples/` and `tests/fixtures/` trees with a README each.
+- [x] Decide the web-view question (defer to v1.1 unless trivial) — record in `DECISIONS.md`.
 
 ## Phase 1 — Tokenizer (pure, no I/O)
-- [ ] Read delimiters from the `ISA` segment (element sep, sub-element sep, segment terminator).
-- [ ] Tokenize into an ordered list of segments, each with its elements, **keeping 1-based
+- [x] Read delimiters from the `ISA` segment (element sep, sub-element sep, segment terminator).
+- [x] Tokenize into an ordered list of segments, each with its elements, **keeping 1-based
       positions** (segment index, element index) and raw offsets.
-- [ ] Surface tokenizer-level failures as positioned findings: missing/instance terminator,
+- [x] Surface tokenizer-level failures as positioned findings: missing/instance terminator,
       truncated final segment, stray control characters.
 
 ## Phase 2 — Envelope & control reconciliation
