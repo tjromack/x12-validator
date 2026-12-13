@@ -19,12 +19,13 @@ def test_clean_exits_zero(tmp_path, capsys):
 
 
 def test_error_exits_one_and_json_carries_positions(tmp_path, capsys):
-    path = write(tmp_path, interchange(*SIMPLE[:3]) + "SE*2")
+    path = write(tmp_path, interchange(*SIMPLE[:2]) + "SE*2")
     assert main(["--json", path]) == 1
     out = json.loads(capsys.readouterr().out)
-    f = out["findings"][0]
-    assert (f["code"], f["segment_index"], f["segment_id"], f["anchor"]) == (
-        "tok.unterminated_segment", 5, "SE", "at")
+    assert out["ok"] is False and out["transactions"] == ["837:005010X222A1"]
+    f = next(f for f in out["findings"] if f["code"] == "tok.unterminated_segment")
+    assert (f["segment_index"], f["segment_id"], f["anchor"], f["transaction_control"]) == (
+        4, "SE", "at", "0001")
 
 
 def test_warning_exits_zero_unless_strict(tmp_path):

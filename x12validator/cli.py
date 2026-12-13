@@ -12,7 +12,7 @@ import sys
 from . import __version__
 from .model import Severity
 from .report import to_human, to_json
-from .tokenizer import tokenize
+from .core import validate
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -31,17 +31,17 @@ def main(argv: list[str] | None = None) -> int:
         print(f"x12validator: cannot read {args.file}: {exc.strerror}", file=sys.stderr)
         return 2
 
-    # Phase 1: tokenizer only. validate() (envelope/segment/loop passes) replaces this.
-    result = tokenize(data)
-    findings = result.findings
+    report = validate(data)
+    findings = report.findings
 
     if args.json:
-        print(to_json(findings, file=args.file, segment_count=len(result.segments),
-                      stage="tokenize"))
+        print(to_json(findings, file=args.file, segment_count=report.segment_count,
+                      transactions=list(report.transactions), dictionary=report.dictionary,
+                      ok=report.ok))
     elif findings:
         print(to_human(findings, data.decode("latin-1")))
     else:
-        print(f"{args.file}: {len(result.segments)} segments, no findings.")
+        print(f"{args.file}: {report.segment_count} segments, no findings.")
 
     failing = [f for f in findings
                if f.severity == Severity.ERROR or (args.strict and f.severity == Severity.WARNING)]

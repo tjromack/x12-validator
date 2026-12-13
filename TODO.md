@@ -17,9 +17,9 @@ follow-up. Nothing is "done" until it ships with the fixture(s) that prove it. T
       truncated final segment, stray control characters.
 
 ## Phase 2 — Envelope & control reconciliation
-- [ ] `ISA`↔`IEA`, `GS`↔`GE`, `ST`↔`SE` nesting and pairing.
-- [ ] Control-number matching (`ISA13`↔`IEA02`, `GS06`↔`GE02`, `ST02`↔`SE02`).
-- [ ] Count reconciliation: `SE01` segment count equals actual; `GE01`, `IEA01` group/set counts.
+- [x] `ISA`↔`IEA`, `GS`↔`GE`, `ST`↔`SE` nesting and pairing.
+- [x] Control-number matching (`ISA13`↔`IEA02`, `GS06`↔`GE02`, `ST02`↔`SE02`).
+- [x] Count reconciliation: `SE01` segment count equals actual; `GE01`, `IEA01` group/set counts.
 
 ## Phase 3 — Segment & element rules
 - [ ] Segment dictionary per transaction (837P, 835): recognized IDs, required segments, element

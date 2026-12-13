@@ -230,12 +230,7 @@ def _char_finding(seg: Segment, element: int | None, raw: str, k: int, base: int
 
 # --- finding helpers -----------------------------------------------------
 
-def _finding(code: str, seg: Segment, anchor: Anchor, *, detail: str | None = None,
-             **fields: object) -> Finding:
-    evidence = {k: fields.get(k) for k in ("expected", "actual")}
-    return Finding(code=code, severity=codes.severity(code), segment_index=seg.index,
-                   segment_id=seg.id, anchor=anchor,
-                   message=codes.render(code, detail=detail, **evidence), **fields)
+_finding = codes.finding
 
 
 def _fatal_finding(code: str, offset: int, *, element: int | None, detail: str) -> Finding:

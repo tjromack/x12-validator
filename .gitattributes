@@ -1,0 +1,7 @@
+# X12 fixtures and samples must keep their exact bytes (terminators, CR/LF layout):
+# positions and offsets in expected.json depend on them.
+*.x12 -text
+*.837 -text
+*.835 -text
+tests/fixtures/** -text
+samples/**/*.x12 -text

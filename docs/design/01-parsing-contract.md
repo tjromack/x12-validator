@@ -244,7 +244,7 @@ test instead of a promise. It also fixes the denominator of the kill rate.
 | Pass | Codes (initial) |
 |---|---|
 | `tok` | `no_isa`, `bad_delimiters`, `unterminated_segment`, `empty_segment`, `missing_terminator_suspected`, `malformed_segment_id`, `invalid_character`, `bom` (W) |
-| `env` | `isa_width`, `missing_iea`, `isa_iea_control_mismatch`, `iea_group_count`, `missing_ge`, `gs_ge_control_mismatch`, `ge_set_count`, `missing_se`, `st_se_control_mismatch`, `se_count_mismatch`, `unexpected_envelope_segment`, `content_after_iea`, `unsupported_transaction` |
+| `env` | `isa_width`, `missing_iea`, `isa_iea_control_mismatch`, `iea_group_count`, `missing_ge`, `gs_ge_control_mismatch`, `ge_set_count`, `missing_se`, `st_se_control_mismatch`, `se_count_mismatch`, `unexpected_envelope_segment`, `segment_outside_transaction`, `content_after_iea`, `unsupported_transaction` |
 | `seg` | `unknown_id`, `not_allowed_here`, `missing_required`, `max_use_exceeded` |
 | `ele` | `too_many_elements`, `missing_mandatory`, `bad_qualifier`, `unexpected_component`, `unexpected_repetition`, `trailing_separator` (W) |
 | `loop` | `out_of_order`, `missing_required`, `max_repeat_exceeded` |

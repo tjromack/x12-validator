@@ -102,3 +102,20 @@ class TokenizeResult:
     delimiters: Delimiters | None  # None only when tokenization was fatal
     segments: tuple[Segment, ...]
     findings: tuple[Finding, ...] = field(default=())
+
+
+@dataclass(frozen=True, slots=True)
+class SegmentContext:
+    """Envelope context of one segment, aligned with segment_index."""
+    group_control: str | None = None        # GS06 of the enclosing group
+    transaction_control: str | None = None  # ST02 of the enclosing transaction set
+    position_in_set: int | None = None      # ST == 1; what SE01 counts
+
+
+@dataclass(frozen=True, slots=True)
+class Report:
+    findings: tuple[Finding, ...]
+    segment_count: int
+    transactions: tuple[str, ...]  # "<ST01>:<ST03>" per set, e.g. "837:005010X222A1"
+    dictionary: str | None         # id@version+sha256 once dictionaries exist
+    ok: bool                       # no ERROR findings
