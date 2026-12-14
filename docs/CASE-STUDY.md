@@ -12,7 +12,7 @@ lenses:
   - data-engineering
 demonstrates: Parsing and validating a rigid industry interchange format against its structural rules.
 featured: false
-order: 100
+order: 6
 draft: false
 repo: https://github.com/tjromack/x12-validator
 ---
@@ -216,4 +216,5 @@ once, after the fact. A findings-per-edit measure from day one would have shaped
 - Repository: [github.com/tjromack/x12-validator](https://github.com/tjromack/x12-validator)
 - Verification report: [`VERIFICATION.md`](https://github.com/tjromack/x12-validator/blob/main/VERIFICATION.md)
 - Public-file run: [`docs/PUBLIC-SAMPLES.md`](https://github.com/tjromack/x12-validator/blob/main/docs/PUBLIC-SAMPLES.md)
+- Downstream: the [Payment-Integrity Claims Reviewer](/work/payment-integrity-reviewer/) works on claims once they have landed as rows. This build checks the file they arrive in.
 - Decisions log: [`DECISIONS.md`](https://github.com/tjromack/x12-validator/blob/main/DECISIONS.md)
